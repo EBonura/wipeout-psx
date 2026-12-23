@@ -1,0 +1,8 @@
+[package]
+name = "wo-format"
+version = "0.1.0"
+edition = "2021"
+description = "Cooked data layouts shared by the wipeout-psx cooker and the PS1 guest"
+
+# Built by the cooker's host workspace and by the guest's; it belongs to neither.
+[workspace]

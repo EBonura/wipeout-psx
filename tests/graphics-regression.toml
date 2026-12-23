@@ -1,0 +1,97 @@
+name = "wipeout-graphics-regression"
+disc = "build/wipeout-psx.cue"
+symbols = "build/wipeout-psx.map"
+pad = "dualshock"
+title = "WipEout title, menus, race HUD and textures"
+max_ticks = 4700
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+[[step]]
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, value = 1 }
+[[step]]
+wait = 61
+[[step]]
+press = ["cross"]
+hold = 4
+# The title is up 23 ticks after tick 700 since the emulator models the CD Pause response measured on a console (emulator 33b58b6). The 56 keeps START at tick 779.
+[[step]]
+wait = 639
+[[step]]
+checkpoint = "title"
+golden = false
+tolerance = { channel = 0, fraction = 0.0 }
+[[step]]
+wait = 56
+[[step]]
+press = ["start"]
+hold = 4
+[[step]]
+wait = 67
+[[step]]
+checkpoint = "players"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+strict = [{ x = 0, y = 0, w = 320, h = 40 }]
+[[step]]
+wait = 29
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 16
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 810
+[[step]]
+label = "PRESS TO CONTINUE: the READY screen waits for X once the track has loaded"
+wait_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 1 }
+timeout = 3000
+[[step]]
+label = "X leaves the READY screen"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 0 }
+timeout = 300
+[[step]]
+checkpoint = "race-start"
+golden = false
+tolerance = { channel = 0, fraction = 0.0 }
+strict = [{ x = 16, y = 16, w = 3, h = 6 }, { x = 26, y = 16, w = 10, h = 2 }, { x = 41, y = 16, w = 9, h = 2 }]
+[[step]]
+wait = 108
+[[step]]
+press = ["r2"]
+hold = 1800
+[[step]]
+checkpoint = "mid-race"
+golden = false
+tolerance = { channel = 0, fraction = 0.0 }
+strict = [{ x = 16, y = 16, w = 3, h = 6 }, { x = 26, y = 16, w = 10, h = 2 }, { x = 41, y = 16, w = 9, h = 2 }]

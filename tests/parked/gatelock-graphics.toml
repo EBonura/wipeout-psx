@@ -1,0 +1,95 @@
+# Race frames on the gate build (game feature `gatelock`, build/gatelock): see gatelock-journey.toml.
+name = "wipeout-graphics-gatelock"
+disc = "build/gatelock/wipeout-psx.cue"
+pad = "dualshock"
+symbols = "build/gatelock/wipeout-psx.map"
+title = "WipEout title, menus, race HUD and textures"
+max_ticks = 12000
+[[step]]
+wait = 80
+[[step]]
+press = ["cross"]
+hold = 4
+# The title is up 23 ticks after tick 700 since the emulator models the CD Pause response measured on a console (emulator 33b58b6). The 56 keeps START at tick 779.
+[[step]]
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::TITLE_FRAMES", size = 4, value = 60 }
+timeout = 3000
+[[step]]
+wait = 2
+[[step]]
+checkpoint = "title"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+# START on a title frame boundary (the title's frames are 4 VBlanks long on the gate build, and the
+# strobe that follows takes 12 of them), then the menu waits of the shipping route.
+[[step]]
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::TITLE_FRAMES", size = 4, value = 61 }
+timeout = 3000
+[[step]]
+press = ["start"]
+hold = 4
+[[step]]
+wait = 90
+[[step]]
+checkpoint = "players"
+golden = false
+[[step]]
+wait = 29
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 16
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::RACE_STEPS", size = 4, value = 211 }
+timeout = 3000
+[[step]]
+wait = 2
+[[step]]
+checkpoint = "race-start"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+strict = [{ x = 14, y = 12, w = 40, h = 9 }]
+[[step]]
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::RACE_STEPS", size = 4, value = 265 }
+timeout = 3000
+[[step]]
+press = ["r2"]
+hold_until = { kind = "ram", sym = "wipeout_psx::rate::gate::RACE_STEPS", size = 4, value = 1165 }
+timeout = 6000
+[[step]]
+wait = 2
+[[step]]
+checkpoint = "mid-race"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+strict = [{ x = 14, y = 12, w = 40, h = 9 }]
+

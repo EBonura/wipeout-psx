@@ -1,0 +1,396 @@
+{
+  "exe_sha256": "2bd2517cca2eb869f96249099a901d89834c3b1d1bcc16e983bee6cec1a10dc2",
+  "downloads_exe_sha256": "2bd2517cca2eb869f96249099a901d89834c3b1d1bcc16e983bee6cec1a10dc2",
+  "source_sha256": {
+    "game/src/camera.rs": "60d27c7ec23dd8da050151a599ef0bf009f310a595f2f599be4ff0c7fe8435c0",
+    "game/src/gameplay.rs": "7eae2795e35f003828a11548bbbe7b3da008ca47c15bf3b927f6501d7a1199d5",
+    "game/src/geometry.rs": "782dbfcbb8c61cdb7fcbfa67f84130ba67c9d917c89c95c97522c75de032d046",
+    "game/src/hud.rs": "14f1432372521562353b1bc185445a7686f47c77230a91768c7b5c9eafb1213d",
+    "game/src/main.rs": "3aa39190624baceaee5d3c093819d96cdd0729a493d977ee652ae2400e0d5389",
+    "game/src/order.rs": "267c2d96a183ac9c31a0903cf91133684cf52cb74ce0b8b5a56a4fbad26b57fb",
+    "game/src/render.rs": "d69f9a4da860151a485ffab7c8ec861a489294656141cbab11839d8c920ad396",
+    "game/src/retail_ui.rs": "7227c531551844e5ea8d9a5660dfecdb5e4ab1b8231fb36c1f6b6cca2bf7a5e5",
+    "host/wo-cook/src/chunks.rs": "2b6b3aa8bead5ac8bd7473e610f6e7b76c2eda7a928ef2e5d28586dee82ffdd0",
+    "host/wo-cook/src/gameplay.rs": "86108b98042a049379a1b84c0844f613c7b47d7299fa6efda961d3c7a1d0c85f",
+    "host/wo-cook/src/iso.rs": "973e0e53680ca5e01944296c398089c156969cb72d5e92392b4716a6e8122d20",
+    "host/wo-cook/src/lzss.rs": "1cf47bd29e1ab1aaba39dc1d0028698ba838aa0ee0e7961c2cd93662a992dac6",
+    "host/wo-cook/src/main.rs": "3f58661d7303754efdaaa15385fd728714edeb9eb32bab800f250ccece5a6f69",
+    "host/wo-cook/src/objects.rs": "d8a8bc0bf2f7ff198e8fa5f34680efd75d0619cac80b351ab8cd9395b4eb6bc2",
+    "host/wo-cook/src/tim.rs": "73690e5e7daa12ff4cb85ef4ced8d14c885556b1d67075a105800ad4a6dc10ad",
+    "host/wo-cook/src/track.rs": "ed07b4a4ddb4081a4011c0788d087727eff1b77074b18ed425ebb44efa029c46",
+    "host/wo-cook/src/ui.rs": "b62b42d1c12962b1f9259b003de8f02585472b0a17c733da4432af776b582c5b",
+    "host/wo-cook/src/vram.rs": "47be257731ceeb4f20f8f8ad23d2b8592ac9fc0d223dfb693fb50b8b5a8a6cab",
+    "sdk.lock.json": "eb2346984663283f1f241396a140ead7f661697e9fd4d59513d1f040608b8009",
+    "shared/wo-format/src/lib.rs": "5131a72a377919e94e18e03a9d5e70e2ca43444ab029c2e058b073a33696be0c",
+    "shared/wo-format/src/ui.rs": "15e7b44ccb547ff656b6384a2e0f03434fe823b9635466fe5e9c7cfed38f6c67",
+    "shared/wo-race/src/controls.rs": "9acac799af6a7d70383e2818a12a4bf5864e4bbe3c543a6dee6363fd7e9a537b",
+    "shared/wo-race/src/lib.rs": "4398b3f92eb55dd0b1b59f0925c1eef2d29a471dc447ff2f5211e1ce63bebe4b",
+    "shared/wo-race/src/motion.rs": "6b5f01d03a714fd2856cfdd8243515654745e885cced359425c578467077e531",
+    "tools/build.py": "55083da7bf769e473b4e32312d559353962c967eaca8a3b1d3187de2ecd93d44",
+    "tools/audit_textures.py": "d4103b3c83211f71addbb1a37fe64756c15a1736f99e769666572c2af7661d7a",
+    "tools/audit_projection.py": "1763bf099d445b1881ee3604371a4d79905b9b948c49f349553e7e0f93e87ce1",
+    "tools/test_audit_textures.py": "7a051602e9fe49b11c42022459bcc4872c9c08a9af173f30f60791d8571e954d",
+    "tools/test_audit_projection.py": "75995f4362e26b3eebdce258c52c1a64cdc4551c862d70e2ef829a3b47f83173",
+    "Cargo.toml": "e20985c17278a6476a0474f24623d674bcdfdc35978d8b7b07e6d697d2b24a0b",
+    "Cargo.lock": "e77d131db2061fcb54f9da9e9f9efafe494b0608ae46a9a0e786b1e033f7c2a8",
+    "game/Cargo.toml": "fb104cb55104fc9f835be01e83726e02324ae815c8e7eb78728f99f3c205f0a4",
+    "shared/wo-race/Cargo.toml": "e8fc90e46afc60924f5b514d5a9c92deec78d6e18ee9cb1e8bce8229921ad844",
+    "host/wo-cook/Cargo.toml": "21bcf1286aa1648e9d31c6f3bbd375e0458125e17c893f2e2755559597c9d8d7",
+    "tools/race-check/src/main.rs": "2fb4789b7cc23f4d08969c843637f0aa24c3f4589de0b05914ed45f277440672",
+    "tools/check_gameplay.py": "f3d14599be675e1eee1bb76c258ee5bc8cd781f4552ce79e291f08e92e1abd40",
+    "tools/profile_normal.py": "21dcb1dd08c580cf7afcc54c5404046b104fe582b0a82e26fb498829a06bc09e"
+  },
+  "sdk": {
+    "repository": "https://github.com/EBonura/PSoXide.git",
+    "revision": "3918b8c8440b136c369d7cc07ff8bf4fe4f51867",
+    "toolchain": "nightly-2026-03-25",
+    "license": "GPL-2.0-or-later"
+  },
+  "date": "2026-09-30",
+  "checkpoint": "World-space ship dynamics, physical contacts, interpolated cameras, independent frontend and texture audits",
+  "normal_track": 2,
+  "dma_model": "fifo",
+  "hardware_verified": false,
+  "retail_parity_claim": false,
+  "host_test_counts": {
+    "race": 24,
+    "cooker": 5,
+    "python": 38,
+    "unchanged_geometry": 2,
+    "unchanged_ordering": 2
+  },
+  "host_race_matrix": [
+    {
+      "track": "01",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "02",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "03",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "04",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "05",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "06",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "07",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "08",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "09",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "10",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "11",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "12",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "13",
+      "player_races": 16,
+      "rival_finish_check": true
+    },
+    {
+      "track": "14",
+      "player_races": 16,
+      "rival_finish_check": true
+    }
+  ],
+  "guest_map_memory": [
+    {
+      "track": 1,
+      "static_end": "0x80175e24",
+      "additional_static_margin": 532956
+    },
+    {
+      "track": 2,
+      "static_end": "0x801b5e24",
+      "additional_static_margin": 270812
+    },
+    {
+      "track": 3,
+      "static_end": "0x801b4e24",
+      "additional_static_margin": 274908
+    },
+    {
+      "track": 4,
+      "static_end": "0x80171624",
+      "additional_static_margin": 551388
+    },
+    {
+      "track": 5,
+      "static_end": "0x80176e24",
+      "additional_static_margin": 528860
+    },
+    {
+      "track": 6,
+      "static_end": "0x80178e24",
+      "additional_static_margin": 520668
+    },
+    {
+      "track": 7,
+      "static_end": "0x801a0e24",
+      "additional_static_margin": 356828
+    },
+    {
+      "track": 8,
+      "static_end": "0x801bf624",
+      "additional_static_margin": 231900
+    },
+    {
+      "track": 9,
+      "static_end": "0x801be624",
+      "additional_static_margin": 235996
+    },
+    {
+      "track": 10,
+      "static_end": "0x801f4624",
+      "additional_static_margin": 14812
+    },
+    {
+      "track": 11,
+      "static_end": "0x801c1624",
+      "additional_static_margin": 223708
+    },
+    {
+      "track": 12,
+      "static_end": "0x801a4624",
+      "additional_static_margin": 342492
+    },
+    {
+      "track": 13,
+      "static_end": "0x801c2624",
+      "additional_static_margin": 219612
+    },
+    {
+      "track": 14,
+      "static_end": "0x801f4624",
+      "additional_static_margin": 14812
+    }
+  ],
+  "guest_guards": {
+    "hazard_scan": "zero unresolved hazards after patching",
+    "scratchpad_roots": 4,
+    "build_log": "local/retail-reference/handling-release-builds.log"
+  },
+  "captures": {
+    "menu": {
+      "path": "local/retail-reference/handling-release-menu",
+      "controller_polls": 2400,
+      "warmup_polls": 60,
+      "display_intervals": 2341,
+      "missed_display_flips": 0,
+      "fresh_display_rate": 59.29029794809324,
+      "cadence_pass": true,
+      "unique_draw_hashes": 2341
+    },
+    "controls": {
+      "path": "local/retail-reference/handling-release-controls",
+      "controller_polls": 2400,
+      "warmup_polls": 60,
+      "display_intervals": 2460,
+      "missed_display_flips": 119,
+      "fresh_display_rate": 56.422062079916174,
+      "cadence_pass": false,
+      "unique_draw_hashes": 2009,
+      "windows": {
+        "racing_before_pause": {
+          "first_route_tick": 300,
+          "last_route_tick": 1790,
+          "display_intervals": 1491,
+          "missed_display_flips": 101,
+          "fresh_display_rate": 55.27387142897141
+        },
+        "pause": {
+          "first_route_tick": 1810,
+          "last_route_tick": 2090,
+          "display_intervals": 281,
+          "missed_display_flips": 0,
+          "fresh_display_rate": 59.290152588183695
+        },
+        "racing_after_resume": {
+          "first_route_tick": 2120,
+          "last_route_tick": 2536,
+          "display_intervals": 417,
+          "missed_display_flips": 1,
+          "fresh_display_rate": 59.14792306396922
+        }
+      },
+      "pause_images_identical": true,
+      "stack_high_water_bytes": 23880
+    }
+  },
+  "frontend_sha256": "dc04257de84b5520d99af0d6c15cdfe38444e4d985d47c1e3b924a73b5feebcf",
+  "texture_audit": {
+    "inventory_summary": {
+      "images": 7629,
+      "containers": 186,
+      "non_tim_entries": 112,
+      "by_bpp": {
+        "4": 7524,
+        "8": 49,
+        "16": 56,
+        "24": 0
+      },
+      "pixel_bytes": 16035118,
+      "doubled_pixel_bytes": 64140472,
+      "dimension_caveat": "All disc images, including unused variants. Projection stretch is not inferred from dimensions."
+    },
+    "map_placements": [
+      {
+        "track": 1,
+        "loaded_images": 389,
+        "loaded_pixel_bytes": 456200,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 2,
+        "loaded_images": 394,
+        "loaded_pixel_bytes": 467548,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 3,
+        "loaded_images": 394,
+        "loaded_pixel_bytes": 469596,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 4,
+        "loaded_images": 369,
+        "loaded_pixel_bytes": 432908,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 5,
+        "loaded_images": 368,
+        "loaded_pixel_bytes": 427084,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 6,
+        "loaded_images": 387,
+        "loaded_pixel_bytes": 450248,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 7,
+        "loaded_images": 387,
+        "loaded_pixel_bytes": 465164,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 8,
+        "loaded_images": 375,
+        "loaded_pixel_bytes": 443532,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 9,
+        "loaded_images": 367,
+        "loaded_pixel_bytes": 477500,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 10,
+        "loaded_images": 387,
+        "loaded_pixel_bytes": 482952,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 11,
+        "loaded_images": 375,
+        "loaded_pixel_bytes": 446604,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 12,
+        "loaded_images": 388,
+        "loaded_pixel_bytes": 475916,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 13,
+        "loaded_images": 367,
+        "loaded_pixel_bytes": 477500,
+        "cooked_assets_unchanged": true
+      },
+      {
+        "track": 14,
+        "loaded_images": 387,
+        "loaded_pixel_bytes": 482952,
+        "cooked_assets_unchanged": true
+      }
+    ],
+    "projection_sample": {
+      "textured_triangles": 667,
+      "unmatched_triangles": 0,
+      "degenerate_triangles": 8,
+      "outside_draw_area_triangles": 6,
+      "sampled_images": 34,
+      "magnified_images": 13
+    },
+    "projection_capture": "local/retail-reference/handling-delivery-textures",
+    "projection_exe_sha256": "86dca36d19aa82515e7e4783c17feb54d02f846d4218e95dc81d824a23b2a3a9",
+    "projection_note": "Earlier capture differs only in menu preview translation. Sample describes the retained final frame; not 600 frames or full-game coverage.",
+    "replacements_available": false,
+    "runtime_texture_toggle": false
+  },
+  "parent_commit": "82a40f0",
+  "capture_notes": [
+    "Emulator timing uses PSOXIDE_EXPERIMENTAL_DMA_FIFO=1; no console validation.",
+    "Controller capture is scripted driving, not a full-race or all-map cadence measurement. Racing windows exclude startup/countdown and pause.",
+    "Menu capture changes selection four times and continues animating the preview between inputs."
+  ],
+  "renderer_compatibility": {
+    "path": "captures/world-handling-renderer-compat",
+    "track": 11,
+    "section": 276,
+    "complete_frames": 599,
+    "measured_frames": 569,
+    "display_vblank_intervals": 568,
+    "missed_display_flips": 0,
+    "missed_guest_vblank_slots": 0,
+    "display_rate": 59.290182957643964,
+    "worst_cpu_work_cycles": 565657,
+    "pixels_byte_identical_to": [
+      "captures/s6-11-276-swcpacket/final.ppm",
+      "captures/s6-11-276-control/final.ppm"
+    ]
+  }
+}

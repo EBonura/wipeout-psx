@@ -1,0 +1,8 @@
+[package]
+name = "wo-disc"
+version = "0.1.0"
+edition = "2021"
+description = "Reads the user's WipEout disc image: ISO 9660 files off a cue or bin, and the CMP archives' LZSS"
+
+# Built by the cooker, the census, the audits and the picture tools; it belongs to none of them.
+[workspace]

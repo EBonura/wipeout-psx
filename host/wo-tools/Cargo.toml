@@ -1,0 +1,16 @@
+[package]
+name = "wo-tools"
+version = "0.1.0"
+edition = "2021"
+description = "Build driver and measurement tools for wipeout-psx: SDK hydration, cook, compile, hazard proof, disc mastering, captures and audits"
+
+# Its own workspace, like host/wo-cook: the repository root is the PS1 game's.
+[workspace]
+
+[dependencies]
+flate2 = "1"
+sha2 = "0.10"
+wo-disc = { path = "../../shared/wo-disc" }
+
+[profile.release]
+codegen-units = 1

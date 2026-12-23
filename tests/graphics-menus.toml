@@ -1,0 +1,90 @@
+name = "wipeout-graphics-menus"
+disc = "build/wipeout-psx.cue"
+symbols = "build/wipeout-psx.map"
+pad = "dualshock"
+title = "Settled class, race mode, team, pilot and circuit menus"
+max_ticks = 1480
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+[[step]]
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, value = 1 }
+[[step]]
+wait = 61
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 695
+[[step]]
+press = ["start"]
+hold = 4
+[[step]]
+wait = 96
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 67
+[[step]]
+checkpoint = "class"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+strict = [{ x = 0, y = 0, w = 320, h = 40 }]
+[[step]]
+wait = 9
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 47
+[[step]]
+checkpoint = "mode"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+# The title text is rows 26 to 33. The spinning 3D model can rise into row 34 and below, and 3D content shades finer than native at 3x, so it stays out of a strict 2D rectangle.
+strict = [{ x = 0, y = 0, w = 320, h = 34 }]
+[[step]]
+wait = 9
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 16
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 67
+[[step]]
+checkpoint = "team"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+# The title text is rows 26 to 33. The spinning 3D model can rise into row 34 and below, and 3D content shades finer than native at 3x, so it stays out of a strict 2D rectangle.
+strict = [{ x = 0, y = 0, w = 320, h = 34 }]
+[[step]]
+wait = 9
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 67
+[[step]]
+checkpoint = "pilot"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+# The spinning pilot emblem (3D) is drawn through the title text between x 138 and 178, so only the title text on either side is strict 2D. YOUR is also covered on the team page.
+strict = [{ x = 0, y = 0, w = 138, h = 34 }, { x = 178, y = 0, w = 142, h = 34 }]
+[[step]]
+wait = 9
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 67
+[[step]]
+checkpoint = "circuit"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+strict = [{ x = 0, y = 0, w = 320, h = 40 }]

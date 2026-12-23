@@ -1,0 +1,178 @@
+# Unlock chord is fixture setup, not earned progression.
+# Session settings survive menus-to-race without a card write.
+name = "wipeout-manual-save-only"
+title = "Session changes require explicit SAVE"
+disc = "build/wipeout-psx.cue"
+pad = "dualshock"
+symbols = "build/wipeout-psx.map"
+card_observe = true
+max_ticks = 4400
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+[[step]]
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, value = 1 }
+[[step]]
+wait = 61
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 695
+[[step]]
+press = ["start"]
+hold = 4
+[[step]]
+wait = 37
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 26
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 46
+[[step]]
+press = ["l1", "r1", "select", "cross"]
+hold = 4
+[[step]]
+wait = 116
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 136
+[[step]]
+press = ["left"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 136
+[[step]]
+# LEFT held four ticks moves the balance slider from 152 to 148; CROSS confirms it for the session.
+checkpoint = "unsaved-audio-and-unlocks"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "card_unchanged"
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 5
+size = 1
+value = 148
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 0
+size = 1
+value = 1
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 1
+size = 1
+value = 1
+[[step]]
+press = ["triangle"]
+hold = 4
+[[step]]
+wait = 136
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 16
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 760
+[[step]]
+label = "PRESS TO CONTINUE: the READY screen waits for X once the track has loaded"
+wait_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 1 }
+timeout = 3000
+[[step]]
+label = "X leaves the READY screen"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 0 }
+timeout = 300
+[[step]]
+checkpoint = "race-session-card-unchanged"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "card_unchanged"
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 5
+size = 1
+value = 148
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 0
+size = 1
+value = 1
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 1
+size = 1
+value = 1
+[[step.assert]]
+kind = "ram"
+sym = "WO_FRONTEND_RESIDENT"
+size = 1
+value = 0
+

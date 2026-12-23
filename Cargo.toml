@@ -1,0 +1,21 @@
+# `trim-paths` is still a nightly cargo feature; the game is nightly-pinned
+# anyway (bare-metal MIPS needs build-std), so the gate costs nothing.
+cargo-features = ["trim-paths"]
+
+# The PS1 game's workspace. Its root is the repository root, not game/, so
+# every path dependency (the hydrated .psoxide crates, shared/wo-format) sits
+# inside it and the image does not change with where the checkout lives.
+# The cooker (host/wo-cook) and shared/ are their own workspaces.
+[workspace]
+resolver = "2"
+members  = ["game"]
+exclude  = [".psoxide", "shared", "host"]
+
+[profile.release]
+# no_std has no unwinder; abort keeps the binary small.
+panic         = "abort"
+codegen-units = 1
+lto           = true
+opt-level     = 3
+# Keep absolute host paths out of the image (panic Locations).
+trim-paths    = "all"

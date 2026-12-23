@@ -1,0 +1,140 @@
+# Ordinary Venom/Altima single-race navigation. No unlock chord or RAM fixture.
+name = "wipeout-player-braking"
+title = "Player brakes open independently and release in a normal race"
+disc = "build/wipeout-psx.cue"
+pad = "dualshock"
+symbols = "build/wipeout-psx.map"
+card_observe = true
+max_ticks = 4400
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+[[step]]
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, value = 1 }
+[[step]]
+wait = 61
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 695
+[[step]]
+press = ["start"]
+hold = 4
+[[step]]
+wait = 96
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 16
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 760
+[[step]]
+label = "PRESS TO CONTINUE: the READY screen waits for X once the track has loaded"
+wait_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 1 }
+timeout = 3000
+[[step]]
+label = "X leaves the READY screen"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 0 }
+timeout = 300
+[[step]]
+press = ["r2"]
+hold = 500
+[[step]]
+press = ["triangle"]
+hold = 4
+[[step]]
+press = ["r2"]
+hold = 60
+[[step]]
+checkpoint = "before-braking"
+golden = false
+[[step.assert]]
+kind = "ram"
+sym = "WO_FRONTEND_RESIDENT"
+size = 1
+value = 0
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["r2", "l1"]
+hold = 90
+[[step]]
+checkpoint = "left-brake"
+golden = false
+[[step.assert]]
+kind = "presenting"
+window = 60
+min_changes = 5
+[[step.assert]]
+kind = "frame_diff"
+from = "before-braking"
+min_changed = 0.2
+[[step]]
+press = ["r2"]
+hold = 90
+[[step]]
+checkpoint = "brakes-released"
+golden = false
+[[step.assert]]
+kind = "presenting"
+window = 60
+min_changes = 5
+[[step]]
+press = ["r2", "r1"]
+hold = 90
+[[step]]
+checkpoint = "right-brake"
+golden = false
+[[step.assert]]
+kind = "presenting"
+window = 60
+min_changes = 5
+[[step]]
+press = ["r2", "l1", "r1"]
+hold = 90
+[[step]]
+checkpoint = "both-brakes"
+golden = false
+[[step.assert]]
+kind = "presenting"
+window = 60
+min_changes = 5
+[[step.assert]]
+kind = "card_unchanged"
+
+[[step.assert]]
+kind = "audio"
+window = 180
+min_peak = 100

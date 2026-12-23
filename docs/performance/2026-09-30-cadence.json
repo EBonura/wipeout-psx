@@ -1,0 +1,103 @@
+{
+  "scope": "TRACK02 fly-through, FIFO DMA, PSoXide; real hardware unverified",
+  "sdk": {
+    "repository": "https://github.com/EBonura/PSoXide.git",
+    "revision": "3918b8c8440b136c369d7cc07ff8bf4fe4f51867",
+    "toolchain": "nightly-2026-03-25",
+    "license": "GPL-2.0-or-later"
+  },
+  "frontend_sha256": "dc04257de84b5520d99af0d6c15cdfe38444e4d985d47c1e3b924a73b5feebcf",
+  "tested_telemetry_exe_sha256": "880257c3d54e5ebcde074387b4d4c518a59014454709c298536232d824b3b723",
+  "telemetry_text_sha256": "2231f454fca2476e9d70c691853f002e487b59cc635b718f9ffe4430dda6634e",
+  "normal_text_sha256": "569867e6f34a6cdddff2faf32b489767bfa56fc0795b945d6000c5aa879a440e",
+  "first_lap_comparison": {
+    "matching_complete_frames": 7899,
+    "measured_frames": 7869,
+    "control_cpu_cycles": 495465.4661329267,
+    "candidate_cpu_cycles": 337877.88105223025,
+    "cpu_reduction_percent": 31.805967489653014,
+    "control_fps": 56.52635723531903,
+    "candidate_fps": 59.290380845159135
+  },
+  "endurance": {
+    "complete_frames": 23499,
+    "warmup_frames": 30,
+    "measured_frames": 23469,
+    "guest_frame_range": [
+      30,
+      23498
+    ],
+    "mean_frame_cycles": 571236.000213047,
+    "mean_frame_rate": 59.290380836236444,
+    "mean_stage_cycles": {
+      "update": 9153.006263581747,
+      "render": 328436.0725211982,
+      "present": 232734.651029017,
+      "ot_submit": 132.85137841407814,
+      "frame_clear": 5202.692317525246,
+      "camera": 2420.0095871149174,
+      "sky": 23241.77561890153,
+      "room": 154018.16881844134,
+      "model_instances": 127340.85410541565
+    },
+    "mean_cpu_work_cycles": 337721.930163194,
+    "arena_overflow_frames": 0,
+    "missed_vblank_slots": 0,
+    "worst_cpu_work_cycles": 588445,
+    "worst_frame_cycles": 589251,
+    "mean_track_quads": 227.48174187225703,
+    "mean_scene_primitives": 569.2539946312156,
+    "gpu_busy_fraction": 0.5137644564805596
+  },
+  "display_cadence": {
+    "complete_frames": 23499,
+    "measured_frames": 23469,
+    "display_vblank_intervals": 23468,
+    "missed_display_flips": 0,
+    "missed_guest_vblank_slots": 0,
+    "display_rate": 59.29019027373113,
+    "worst_cpu_work_cycles": 588445
+  },
+  "normal_build": {
+    "port1_polls": 8000,
+    "measured_display_intervals": 7971,
+    "missed_display_flips": 0,
+    "telemetry": "disabled",
+    "exe_sha256": "f9a4cea55fc7da653ad166a3fd4a7d0cf663c7cf3298c1a4184201f1cd774a64"
+  },
+  "fixed_views": [
+    {
+      "matching_complete_frames": 179,
+      "measured_frames": 149,
+      "control_cpu_cycles": 483980.26845637587,
+      "candidate_cpu_cycles": 319857.85906040267,
+      "cpu_reduction_percent": 33.91097118885262,
+      "control_fps": 59.290378768554476,
+      "candidate_fps": 59.2903829481442,
+      "section": 15,
+      "display_sha256": "6d5dde477b1783d06aad45b91ee3ca50e55a597ecf4d0377fb6ead3d10f6f188"
+    },
+    {
+      "matching_complete_frames": 119,
+      "measured_frames": 89,
+      "control_cpu_cycles": 396808.96629213484,
+      "candidate_cpu_cycles": 274321.0449438202,
+      "cpu_reduction_percent": 30.868234277281363,
+      "control_fps": 59.29037036241513,
+      "candidate_fps": 59.290398351581075,
+      "section": 49,
+      "display_sha256": "ba84995f4116971dab53580d9df9d41fd813de484749a50edf23dae36f25d726"
+    },
+    {
+      "matching_complete_frames": 119,
+      "measured_frames": 89,
+      "control_cpu_cycles": 793702.4831460674,
+      "candidate_cpu_cycles": 554729.4606741572,
+      "cpu_reduction_percent": 30.108639892957374,
+      "control_fps": 39.49449531446878,
+      "candidate_fps": 59.29037852591914,
+      "section": 538,
+      "display_sha256": "8de4adadec627175504baeb2badf03f93874ebb84a5f8c379c3022f9dfbfcb82"
+    }
+  ]
+}

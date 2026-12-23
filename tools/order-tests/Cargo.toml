@@ -1,0 +1,13 @@
+[package]
+name = "wipeout-order-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+psx-gpu = { path = "../../.psoxide/sdk/crates/psx-gpu" }
+
+[lib]
+path = "lib.rs"

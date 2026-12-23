@@ -1,0 +1,16 @@
+[package]
+name = "wo-gfx"
+version = "0.1.0"
+edition = "2021"
+description = "Texture-pack tooling: VRAM budget, magnified-sign scans, remaster reduction"
+
+# Its own workspace, like wo-cook; it reads the disc through shared/wo-disc.
+[workspace]
+
+[dependencies]
+png = "0.17"
+wo-format = { path = "../../shared/wo-format" }
+wo-disc = { path = "../../shared/wo-disc" }
+
+[profile.release]
+codegen-units = 1

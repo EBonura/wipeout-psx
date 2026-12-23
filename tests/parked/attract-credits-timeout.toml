@@ -1,0 +1,70 @@
+# Normal title/demo cycles; the BIOS seed selects the staff roll on this reviewed
+# route; there is no RAM seeding or diagnostic entry.
+name = "wipeout-credits-timeout"
+title = "Native staff scroll over an ordinary demonstration and time out"
+disc = "build/wipeout-psx.cue"
+pad = "dualshock"
+symbols = "build/wipeout-psx.map"
+card_observe = true
+max_ticks = 26000
+# The startup BIOS seed is the vblank count when the intro is skipped, so this wait
+# picks the draws: skipping at tick 92 makes the first demonstration the staff roll
+# on the US cook (80 does not). Re-measure with a probe if the boot length changes.
+[[step]]
+wait = 92
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait_until = { kind = "ram", sym = "WO_FRONTEND_RESIDENT", size = 1, value = 0 }
+timeout = 7000
+[[step]]
+wait_until = { kind = "pixels", region = { x = 48, y = 172, w = 224, h = 24 }, color = [216, 184, 56], color_tol = 32, min_count = 100 }
+timeout = 1760
+[[step]]
+checkpoint = "credits-opening"
+golden = false
+[[step.assert]]
+kind = "ram"
+sym = "WO_FRONTEND_RESIDENT"
+size = 1
+value = 0
+[[step.assert]]
+kind = "pixels"
+region = { x = 48, y = 172, w = 224, h = 24 }
+color = [216, 184, 56]
+color_tol = 32
+min_count = 100
+[[step.assert]]
+kind = "card_unchanged"
+[[step]]
+wait = 300
+[[step]]
+checkpoint = "credits-moving"
+golden = false
+[[step.assert]]
+kind = "presenting"
+window = 120
+min_changes = 10
+[[step.assert]]
+kind = "frame_diff"
+from = "credits-opening"
+min_changed = 0.2
+[[step.assert]]
+kind = "card_unchanged"
+[[step]]
+wait_until = { kind = "ram", sym = "WO_FRONTEND_RESIDENT", size = 1, value = 1 }
+timeout = 6500
+[[step]]
+wait_until = { kind = "pixels", region = { x = 100, y = 200, w = 120, h = 16 }, color = [192, 192, 192], color_tol = 32, min_count = 140 }
+timeout = 760
+[[step]]
+checkpoint = "credits-timeout-title"
+golden = false
+[[step.assert]]
+kind = "ram"
+sym = "WO_FRONTEND_RESIDENT"
+size = 1
+value = 1
+[[step.assert]]
+kind = "card_unchanged"

@@ -1,0 +1,224 @@
+# WipEout's test description for psoxide-test (the SDK's harness, tools/psoxide-test).
+# It declares what to build and check; the harness decides how. Baseline: psoxide-test.baseline.toml.
+# The original WipEout (USA) disc and the SDK checkout come from the machine-local config
+# ([inputs] wipeout-disc and sdk); `cargo wo build` reads them from WO_DISC and WO_SDK_SOURCE.
+schema = 1
+name = "WipEout"
+repository = "EBonura/wipeout-psx"
+
+# The shipping disc (what the library gets and what the journeys, the smoke and the speed tapes play).
+[[build]]
+name = "ship"
+out = "build"
+# The PGO profile is stamped with git blobs of the text it was collected from: the clean clone fetches
+# the history ([clean] history), which a depth-1 clone would not have.
+commands = [["cargo", "wo", "build", "--no-publish"]]
+env = { WO_DISC = "{input:wipeout-disc}", WO_SDK_SOURCE = "{input:sdk}" }
+disc = "wipeout-psx.cue"
+map = "wipeout-psx.map"
+exe = "wipeout-psx.exe"
+# The ordering file the ship link followed (pgo/wipeout.layout placed on this code) and its .placed
+# sidecar, which `cargo wo build` writes beside the disc: the build stage proves the map followed it.
+order = "wipeout-psx.order"
+# The layout this build links, searched by `psoxide-test layout` against the game's own linker
+# script (the menus region; placed against the SDK's script the relink cannot follow the order).
+# WO_NO_LAYOUT gives the unordered first link; a refused layout fails the build instead of
+# falling back to the profile alone.
+layout_files = ["pgo/wipeout.layout"]
+unordered_env = { WO_NO_LAYOUT = "1" }
+link_script = "build/wipeout.ld"
+fail_on = ["pgo: profi+order refused"]
+# The sample profile names psx_pad::poll_state (1.5% of its samples), a function the SDK pin
+# aaf06b0ffa5d (pad /ACK fallback) no longer leaves as a symbol: its inlined callees still bind, the record itself
+# has nothing to bind to. Pruning cannot drop it (psoxide-pgo rebind --prune keeps a block whose callees bind) and a
+# full re-collect costs 17 KB of text (11-16 measurement), so the bar is the measured share.
+# At SDK fce1f6855bc1 (2026-11-20) the kept profile binds 98.3%: the SDK changed
+# psx_io read_sector and the game's play::run lines (the Result handling). A full re-collect at that pin was
+# measured: text +9,740 B, free RAM -9,784 B, race window work per frame equal and p99 692.8k to 749.6k, so
+# the profile stays and the bar is the measured share (ENGINE-REVIEW section 16 in the lane notes).
+# After the CPU set (2026-11-21) it binds 96.7%. A full re-collect then measured text +23,928 B, free RAM
+# -23,984 B and a smaller CPU gain on gatelock laps (0.3-2.3k cycles per frame against 2.4-5.2k), so again
+# the profile stays and the bar is the measured share.
+bind_min = 92.5
+bind_reason = "the track pass and scenery loop rewrites (2026-11-21) moved code the profile was collected on (92.8% binds); gate laps identical on all 7 tracks x 2 views with CPU work 2.2k-12.8k less per frame on every row; a full re-collect cost text +23,928 B and free RAM -23,984 B when last measured"
+
+# The gate build (game feature `gatelock`): its race loops present one frame per simulation step on a
+# fixed grid, so the race frames the golden journeys compare do not depend on render speed.
+[[build]]
+name = "gatelock"
+out = "build/gatelock"
+commands = [["cargo", "wo", "build", "--no-publish", "--features", "gatelock"]]
+env = { WO_DISC = "{input:wipeout-disc}", WO_SDK_SOURCE = "{input:sdk}" }
+disc = "wipeout-psx.cue"
+map = "wipeout-psx.map"
+# Same profile as the ship build: poll_state (1.5% of the samples) is no longer a symbol. A test disc, linked without the layout.
+# At SDK fce1f6855bc1 it binds 98.3% (read_sector and play::run lines changed; see the ship build); after
+# the CPU set 96.7% (see the ship build).
+bind_min = 92.5
+bind_reason = "the track pass and scenery loop rewrites (2026-11-21) moved code the profile was collected on (92.8% binds); gate laps identical on all 7 tracks x 2 views with CPU work 2.2k-12.8k less per frame on every row; a full re-collect cost text +23,928 B and free RAM -23,984 B when last measured"
+
+# The late-draw gate build (game features `gatelock,latedraw`): the gate build's grid, but each
+# step's second half stays pending into its frame and every second frame draws at phase one half,
+# as a console frame that starts a VBlank late does. tests/late-draw.toml holds a late frame and the
+# on-time frame after it: every ship must be drawn at the camera's step (the 15 Hz ship flicker of
+# the 2026-11-25 console test came from ships 0..5 drawn half a step ahead on late frames).
+[[build]]
+name = "latedraw"
+out = "build/latedraw"
+commands = [["cargo", "wo", "build", "--no-publish", "--features", "gatelock,latedraw"]]
+env = { WO_DISC = "{input:wipeout-disc}", WO_SDK_SOURCE = "{input:sdk}" }
+disc = "wipeout-psx.cue"
+map = "wipeout-psx.map"
+bind_min = 92.5
+bind_reason = "the same profile as the gate build (see there)"
+
+# The speed build (game feature `pollstep`): the ship code with the race clock on race frames
+# instead of VBlanks (play.rs, race_time) and a fixed boot seed, so the poll-bound speed tape replays
+# the same race on every binary of the same game logic. Frames still present as soon as they are
+# drawn, so the window's work per frame, p99 and frames by vblank count compare drawing cost over the
+# same scenes. Its play::run differs from the ship's, so it links its own layout,
+# pgo/wipeout-pollstep.layout, searched by `psoxide-test layout` on the race window it measures.
+[[build]]
+name = "pollstep"
+out = "build/pollstep"
+commands = [["cargo", "wo", "build", "--no-publish", "--features", "pollstep"]]
+env = { WO_DISC = "{input:wipeout-disc}", WO_SDK_SOURCE = "{input:sdk}" }
+disc = "wipeout-psx.cue"
+map = "wipeout-psx.map"
+exe = "wipeout-psx.exe"
+order = "wipeout-psx.order"
+layout_files = ["pgo/wipeout-pollstep.layout"]
+unordered_env = { WO_NO_LAYOUT = "1" }
+link_script = "build/wipeout.ld"
+fail_on = ["pgo: profi+order refused"]
+bind_min = 92.5
+bind_reason = "the same profile as the ship build (see there)"
+
+[[size]]
+build = "ship"
+
+# The normal route (title to a Firestar race, countdown and the first laps): the poll-bound tape
+# pgo/normal.pxtape is the transcription of the bench's press script (the same measure output, bit for
+# bit). The bench window was 810..3450; it starts at 840 here, after the race's 414-vblank load frame
+# (which a window of 810 or earlier holds and a window from 822 on does not), so no offset of the phase
+# table straddles it and the measured spread is placement noise, not one long frame.
+# Since PRESS TO CONTINUE is on by default (2026-11-21) the tape is the transcription of wo-tools'
+# normal_press (its READY Cross train included), 3600 polls; the load frame still ends at poll 820 and
+# the READY screen passes within four polls of it, so the window stays 840..3450.
+# The window plays on the speed build: on the ship build the race steps by VBlank count, so two
+# binaries took different race lines from about poll 1100 and the window measured different scenes.
+# On the scene core a BIOS boot shows the SDK splash first, and the splash polls port 1 on each of
+# its frames, so the window is anchored on the film's start (WO_BOOT_STAGE 1): the tape is idle
+# until its first press (Cross into the film), so it is the same recording re-anchored at the film's
+# first poll (poll 1 of the recording; `psoxide-test tape-anchor --at-poll 1`), and the window's
+# polls count from the anchor (840..3450 less 1).
+[[speed]]
+name = "race"
+build = "pollstep"
+tape = "pgo/normal-film.pxtape"
+anchor = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, op = "eq", value = 1 }
+anchor_max_polls = 600
+polls = [839, 3449]
+offsets = [-12, 0, 12, 24, 36, 48]
+
+# The ship layout's traced routes (`psoxide-test layout`; the ship build has no speed window, its
+# race steps by VBlank count): the six layout routes of host/wo-tools/src/layout_routes.rs as press
+# schedules after the 155-tick SDK splash, gameplay polls 1064..3704, Firestar Venom chase weighted 2.
+# Traced only, never measured.
+
+[[trace]]
+name = "firestar-v-chase"
+build = "ship"
+polls = [1064, 3704]
+launch_args = ["--press", "235:cross,934:start,1024:l1:20,1024:r1:20,1024:select:20,1034:cross,1114:cross,1174:down,1194:cross,1274:cross,1354:cross,1434:down,1454:down,1474:down,1494:down,1514:down,1534:down,1574:cross,1776:cross,1786:cross,1796:cross,1806:cross,1816:cross,1826:cross,1836:cross,1846:cross,1856:cross,1866:cross,1876:cross,1886:cross,1896:cross,1906:cross,1916:cross,1926:cross,1936:cross,1946:cross,1956:cross,1966:cross,1976:cross,1986:cross,1996:cross,2006:cross,2016:cross,2026:cross,2036:cross,2046:cross,2056:cross,2066:cross,2338:r2:5000,2638:l2,2938:l2,3238:l2,3538:l2,3838:l2,4138:l2,4438:l2,4738:l2,5038:l2,5338:l2,5638:l2,5938:l2,6238:l2,6538:l2,6838:l2,2096:triangle"]
+weight = 2
+
+[[trace]]
+name = "firestar-v-cockpit"
+build = "ship"
+polls = [1064, 3704]
+launch_args = ["--press", "235:cross,934:start,1024:l1:20,1024:r1:20,1024:select:20,1034:cross,1114:cross,1174:down,1194:cross,1274:cross,1354:cross,1434:down,1454:down,1474:down,1494:down,1514:down,1534:down,1574:cross,1776:cross,1786:cross,1796:cross,1806:cross,1816:cross,1826:cross,1836:cross,1846:cross,1856:cross,1866:cross,1876:cross,1886:cross,1896:cross,1906:cross,1916:cross,1926:cross,1936:cross,1946:cross,1956:cross,1966:cross,1976:cross,1986:cross,1996:cross,2006:cross,2016:cross,2026:cross,2036:cross,2046:cross,2056:cross,2066:cross,2338:r2:5000,2638:l2,2938:l2,3238:l2,3538:l2,3838:l2,4138:l2,4438:l2,4738:l2,5038:l2,5338:l2,5638:l2,5938:l2,6238:l2,6538:l2,6838:l2"]
+
+[[trace]]
+name = "korodera-v-chase"
+build = "ship"
+polls = [1064, 3704]
+launch_args = ["--press", "235:cross,934:start,1024:l1:20,1024:r1:20,1024:select:20,1034:cross,1114:cross,1174:down,1194:cross,1274:cross,1354:cross,1434:down,1454:down,1474:down,1574:cross,1776:cross,1786:cross,1796:cross,1806:cross,1816:cross,1826:cross,1836:cross,1846:cross,1856:cross,1866:cross,1876:cross,1886:cross,1896:cross,1906:cross,1916:cross,1926:cross,1936:cross,1946:cross,1956:cross,1966:cross,1976:cross,1986:cross,1996:cross,2006:cross,2016:cross,2026:cross,2036:cross,2046:cross,2056:cross,2066:cross,2338:r2:5000,2638:l2,2938:l2,3238:l2,3538:l2,3838:l2,4138:l2,4438:l2,4738:l2,5038:l2,5338:l2,5638:l2,5938:l2,6238:l2,6538:l2,6838:l2,2096:triangle"]
+
+[[trace]]
+name = "korodera-v-cockpit"
+build = "ship"
+polls = [1064, 3704]
+launch_args = ["--press", "235:cross,934:start,1024:l1:20,1024:r1:20,1024:select:20,1034:cross,1114:cross,1174:down,1194:cross,1274:cross,1354:cross,1434:down,1454:down,1474:down,1574:cross,1776:cross,1786:cross,1796:cross,1806:cross,1816:cross,1826:cross,1836:cross,1846:cross,1856:cross,1866:cross,1876:cross,1886:cross,1896:cross,1906:cross,1916:cross,1926:cross,1936:cross,1946:cross,1956:cross,1966:cross,1976:cross,1986:cross,1996:cross,2006:cross,2016:cross,2026:cross,2036:cross,2046:cross,2056:cross,2066:cross,2338:r2:5000,2638:l2,2938:l2,3238:l2,3538:l2,3838:l2,4138:l2,4438:l2,4738:l2,5038:l2,5338:l2,5638:l2,5938:l2,6238:l2,6538:l2,6838:l2"]
+
+[[trace]]
+name = "korodera-r-chase"
+build = "ship"
+polls = [1064, 3704]
+launch_args = ["--press", "235:cross,934:start,1024:l1:20,1024:r1:20,1024:select:20,1034:cross,1094:down,1114:cross,1174:down,1194:cross,1274:cross,1354:cross,1434:down,1454:down,1474:down,1574:cross,1776:cross,1786:cross,1796:cross,1806:cross,1816:cross,1826:cross,1836:cross,1846:cross,1856:cross,1866:cross,1876:cross,1886:cross,1896:cross,1906:cross,1916:cross,1926:cross,1936:cross,1946:cross,1956:cross,1966:cross,1976:cross,1986:cross,1996:cross,2006:cross,2016:cross,2026:cross,2036:cross,2046:cross,2056:cross,2066:cross,2338:r2:5000,2638:l2,2938:l2,3238:l2,3538:l2,3838:l2,4138:l2,4438:l2,4738:l2,5038:l2,5338:l2,5638:l2,5938:l2,6238:l2,6538:l2,6838:l2,2096:triangle"]
+
+[[trace]]
+name = "altima-v-chase"
+build = "ship"
+polls = [1064, 3704]
+launch_args = ["--press", "235:cross,934:start,1024:l1:20,1024:r1:20,1024:select:20,1034:cross,1114:cross,1174:down,1194:cross,1274:cross,1354:cross,1574:cross,1776:cross,1786:cross,1796:cross,1806:cross,1816:cross,1826:cross,1836:cross,1846:cross,1856:cross,1866:cross,1876:cross,1886:cross,1896:cross,1906:cross,1916:cross,1926:cross,1936:cross,1946:cross,1956:cross,1966:cross,1976:cross,1986:cross,1996:cross,2006:cross,2016:cross,2026:cross,2036:cross,2046:cross,2056:cross,2066:cross,2338:r2:5000,2638:l2,2938:l2,3238:l2,3538:l2,3838:l2,4138:l2,4438:l2,4738:l2,5038:l2,5338:l2,5638:l2,5938:l2,6238:l2,6538:l2,6838:l2,2096:triangle"]
+
+[journeys]
+files = "tests/*.toml"
+# Every checkpoint on the CPU frame and the hardware renderer at 1x and 3x, as the old gates ran them (--strict).
+hw = true
+# The goldens are a region set (us, eu) beside each other.
+golden_dir = "tests/golden/us/{name}"
+precheck = ["journey", "smoke-menu-input"]
+
+[cross]
+smoke = ["tests/smoke-menu-input.toml", "tests/smoke-title-race.toml"]
+# The shipping disc exports no state words: it must boot and present on every emulator with no input.
+boot = { build = "ship", frames = 3000 }
+
+[[host]]
+name = "wo-tools"
+command = ["cargo", "test", "--release", "--locked", "--manifest-path", "host/wo-tools/Cargo.toml", "--workspace"]
+
+[[host]]
+name = "wo-cook"
+command = ["cargo", "test", "--release", "--locked", "--manifest-path", "host/wo-cook/Cargo.toml"]
+# Its disc tests read the owner's US and PAL discs (machine-local originals, by content in the key).
+env = { WO_US_TEST_DISC = "{input:wipeout-disc}", WO_ANGLE_TEST_DISC = "{input:wipeout-pal-disc}" }
+
+[[host]]
+name = "fx-tests"
+command = ["cargo", "test", "--release", "--locked", "--manifest-path", "host/fx-tests/Cargo.toml"]
+
+[[host]]
+name = "wo-format"
+command = ["cargo", "test", "--release", "--locked", "--manifest-path", "shared/wo-format/Cargo.toml"]
+
+[[host]]
+name = "order-tests"
+command = ["cargo", "test", "--release", "--locked", "--manifest-path", "tools/order-tests/Cargo.toml"]
+
+[[host]]
+name = "no64"
+command = ["sh", "tools/check-no64.sh"]
+
+# Load-delay hazards in guest asm (fleet rule since SDK 580daa02), with the pin's own scanner.
+[[host]]
+name = "check-mfc0"
+command = ["cargo", "run", "-q", "--release", "--locked", "--manifest-path", ".psoxide/tools/psoxide-hazard/Cargo.toml", "--bin", "check-mfc0", "--", "game"]
+
+# No Expansion 2 access past the first 128 bytes (the emulator's debug text port stays unused).
+[[host]]
+name = "scan-expansion2"
+command = ["cargo", "run", "-q", "--release", "--locked", "--manifest-path", ".psoxide/tools/psoxide-hwtest/Cargo.toml", "--", "scan-expansion2", "--strict", "--map", "build/wipeout-psx.map", "build/wipeout-psx.exe"]
+
+[clean]
+build = "ship"
+# No seed: the clone hydrates the SDK itself from the configured checkout (WO_SDK_SOURCE).
+seed = []
+compare = ["wipeout-psx.bin", "wipeout-psx.cue", "wipeout-psx.exe"]
+history = true
+
+[[install]]
+build = "ship"
+name = "WipEout PSoXide"

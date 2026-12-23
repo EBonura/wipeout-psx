@@ -1,0 +1,17 @@
+[package]
+name = "wo-cook"
+version = "0.1.0"
+edition = "2021"
+description = "Reads WipEout data from the user's own disc image and cooks it for the PS1 guest"
+
+# Its own workspace: the repository root is the PS1 game's.
+[workspace]
+
+[dependencies]
+wo-format = { path = "../../shared/wo-format" }
+wo-disc = { path = "../../shared/wo-disc" }
+# The intro movie is measured with the SDK's own bitstream decoder.
+psx-fmv = { path = "../../.psoxide/sdk/crates/psx-fmv" }
+
+[profile.release]
+codegen-units = 1

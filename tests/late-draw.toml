@@ -1,0 +1,66 @@
+# Race frames on the late-draw gate build (game features `gatelock,latedraw`, built into
+# build/latedraw). As on the gate build a frame is a function of RACE_STEPS alone, but each step's
+# second half stays pending into its frame and every second frame draws at phase one half, as a
+# console frame that starts a VBlank late does (game/src/rate.rs, late_phase).
+# The title's own demonstration plays with no input: its camera rides beside an AG Systems ship,
+# one of the ships that step in a step's first half (race.rs, SPLIT). Before the fix
+# (wo-console-1125) a late frame drew that ship half a step ahead of the camera and the next frame
+# put it back: on the console the player's ship flickered near and far at 15 Hz. The goldens are
+# consecutive frames, late and on time; every ship must be drawn at the camera's step in both.
+name = "wipeout-late-draw"
+title = "WipEout demonstration on late frames: every ship at the camera's step"
+disc = "build/latedraw/wipeout-psx.cue"
+symbols = "build/latedraw/wipeout-psx.map"
+pad = "dualshock"
+max_ticks = 12000
+
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+[[step]]
+label = "the film has played (ready state)"
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, op = "eq", value = 2 }
+timeout = 9000
+[[step]]
+label = "the title's wait starts the demonstration: the front end leaves memory"
+wait_until = { kind = "ram", sym = "WO_FRONTEND_RESIDENT", size = 1, op = "eq", value = 0 }
+timeout = 9000
+[[step]]
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::RACE_STEPS", size = 4, op = "eq", value = 402 }
+timeout = 3000
+[[step]]
+label = "a late frame (phase one half, the step's second half pending)"
+checkpoint = "late-frame"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "ram"
+sym = "WO_FRONTEND_RESIDENT"
+size = 1
+value = 0
+[[step]]
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::RACE_STEPS", size = 4, op = "eq", value = 403 }
+timeout = 100
+[[step]]
+label = "the on-time frame after it (phase zero, the step's second half pending)"
+checkpoint = "on-time-frame"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::RACE_STEPS", size = 4, op = "eq", value = 404 }
+timeout = 100
+[[step]]
+checkpoint = "late-frame-2"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "presenting"
+window = 60
+min_changes = 4

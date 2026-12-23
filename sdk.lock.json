@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/EBonura/PSoXide.git",
+  "texture_cooker_revision": "be8e3f7364dd446e771ce08feffa1c3cbe4f9249",
+  "texture_cooker_sha256": "906639f9af4cc937a393bc03d00a088a76b1fda8652c20623da5dd30e87a6e64",
+  "revision": "01df53a08924f9b675b7fa5ae420ec00fedab67b",
+  "toolchain": "nightly-2026-03-25",
+  "license": "GPL-2.0-or-later"
+}

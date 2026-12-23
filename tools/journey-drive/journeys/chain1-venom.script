@@ -1,0 +1,90 @@
+# Chain segment 1: Venom class championship from a fresh card to a manual SAVE, ordinary pad input only.
+expect wipeout_psx::progress::PROGRESS 0 2 0
+at 80
+press cross
+at 779
+press start
+at 879
+press cross
+at 959
+press cross
+at 1039
+shot champ-racetype-page
+press cross
+at 1119
+press cross
+at 1199
+shot champ-pilot-page
+press cross
+race champ1-altima 40000
+shot champ1-finish
+race champ2-karbonis 40000 pre=cross
+shot champ2-finish
+race champ3-terramax 40000 pre=cross
+shot champ3-finish
+race champ4-korodera 40000 pre=cross
+shot champ4-finish
+race champ5-arridos 40000 pre=cross
+shot champ5-finish
+race champ6-silverstream 40000 pre=cross
+shot champ6-finish
+expect wipeout_psx::progress::PROGRESS 0 1 1
+wait 100
+shot v-results
+press cross
+wait 100
+shot v-points
+press cross
+wait 100
+shot v-table
+press cross
+wait 100
+shot v-venom-page
+press cross
+wait 100
+shot v-hall-1
+press cross
+wait 100
+press cross
+wait 100
+press cross
+wait 100
+shot v-hall-name
+press cross
+wait 100
+shot v-hall-row
+press cross
+wait 150
+press cross
+wait 150
+press cross
+wait 150
+press cross
+wait 150
+shot v-players
+expect wipeout_psx::progress::PROGRESS 0 1 1
+press down
+wait 50
+press down
+wait 50
+press cross
+wait 120
+shot v-config
+press down
+wait 50
+press cross
+wait 120
+shot v-save-page
+press cross
+wait 100
+press cross
+wait 60
+press left
+wait 60
+shot v-save-name
+press cross
+wait 100
+shot v-save-confirm
+press cross
+wait 250
+shot v-after-save

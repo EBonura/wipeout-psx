@@ -1,0 +1,3 @@
+# id region revision disc_env state_env press_env output_env validated_layout
+pal-eu11	PAL	Europe-v1.1	WO_PAL_DISC	WO_PAL_STATE	WO_PAL_PRESS	WO_PAL_OUTPUT	pal-eu11-compact-v1
+ntsc-us	NTSC	US-unverified	WO_NTSC_DISC	WO_NTSC_STATE	WO_NTSC_PRESS	WO_NTSC_OUTPUT	-

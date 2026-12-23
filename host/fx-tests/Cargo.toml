@@ -1,0 +1,27 @@
+[package]
+name = "fx-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Host runner for the memory card menu and pure arithmetic modules (fx.rs, rate.rs). The game only
+# builds for the PlayStation, so its #[cfg(test)] items never ran. Each rewritten 64-bit site is checked here against the former
+# wide form. Run with
+#   cargo test --release --manifest-path host/fx-tests/Cargo.toml
+#   cargo test --release --features pal --manifest-path host/fx-tests/Cargo.toml
+[workspace]
+
+[features]
+pal = []
+
+[dependencies]
+psx-math = { path = "../../.psoxide/sdk/crates/psx-math" }
+psx-fx = { path = "../../.psoxide/sdk/crates/psx-fx" }
+psx-pack = { path = "../../.psoxide/sdk/crates/psx-pack" }
+
+[lib]
+path = "src/lib.rs"
+
+[dev-dependencies]
+psx-mc = { path = "../../.psoxide/sdk/crates/psx-mc", default-features = false }
+wo-format = { path = "../../shared/wo-format" }

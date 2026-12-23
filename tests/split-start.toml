@@ -1,0 +1,197 @@
+# A two-player (split screen) race started through both pads: player 2 chooses a team and pilot with
+# pad 2, both hold thrust. The frame must show both halves and keep flipping every second VBlank.
+name = "wipeout-split-start"
+title = "WipEout split screen started with two pads"
+disc = "build/wipeout-psx.cue"
+symbols = "build/wipeout-psx.map"
+pad = "dualshock"
+pad2 = "digital"
+max_ticks = 4400
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+[[step]]
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, value = 1 }
+[[step]]
+wait = 61
+[[step]]
+press = ["cross"]
+[[step]]
+wait = 695
+[[step]]
+press = ["start"]
+[[step]]
+wait = 96
+[[step]]
+press = ["down"]
+[[step]]
+wait = 40
+[[step]]
+press = ["cross"]
+[[step]]
+wait = 80
+[[step]]
+press = ["cross"]
+[[step]]
+wait = 80
+[[step]]
+press = ["cross"]
+[[step]]
+wait = 80
+[[step]]
+press = ["cross"]
+[[step]]
+wait = 80
+[[step]]
+press = ["cross"]
+[[step]]
+wait = 80
+[[step]]
+press = ["cross"]
+[[step]]
+wait = 80
+[[step]]
+port = 2
+press = ["down"]
+[[step]]
+wait = 16
+[[step]]
+port = 2
+press = ["cross"]
+[[step]]
+wait = 76
+[[step]]
+port = 2
+press = ["cross"]
+[[step]]
+wait = 76
+[[step]]
+checkpoint = "circuit"
+golden = false
+[[step]]
+press = ["cross"]
+[[step]]
+wait = 700
+[[step]]
+label = "PRESS TO CONTINUE: the READY screen waits for X once the track has loaded"
+wait_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 1 }
+timeout = 3000
+[[step]]
+label = "X leaves the READY screen"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 0 }
+timeout = 300
+[[step]]
+checkpoint = "countdown"
+golden = false
+[[step]]
+wait = 300
+[[step]]
+checkpoint = "race1"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["r2"]
+hold = 600
+[step.other]
+press = ["r2"]
+[[step]]
+checkpoint = "split-race"
+golden = false
+[[step.assert]]
+kind = "presenting"
+window = 120
+min_changes = 50
+[[step.assert]]
+kind = "not_flat"
+# Compare the track in each viewport after launch. Exclude the HUD, the
+# countdown lights and the other player's view so a parked P2 cannot pass
+# on P1 motion or a running lap timer.
+[[step.assert]]
+kind = "frame_diff"
+from = "race1"
+region = { x = 48, y = 40, w = 224, h = 56 }
+min_changed = 0.30
+[[step.assert]]
+kind = "frame_diff"
+from = "race1"
+region = { x = 48, y = 160, w = 224, h = 56 }
+min_changed = 0.30
+# Camera bob can change most of the track even for a stationary player.
+# Require the amber speed segments on each player's own gauge.
+[[step.assert]]
+kind = "pixels"
+region = { x = 268, y = 94, w = 36, h = 14 }
+color = [255, 200, 70]
+color_tol = 36
+min_count = 20
+[[step.assert]]
+kind = "pixels"
+region = { x = 268, y = 214, w = 36, h = 14 }
+color = [255, 200, 70]
+color_tol = 36
+min_count = 20
+
+[[step.assert]]
+kind = "audio"
+window = 180
+min_peak = 100
+
+# Check both margins of PLAYER 2 PAUSED at native coordinates. The old
+# 200-pixel panel exposed the moving track under the first and last letters.
+[[step]]
+port = 2
+press = ["start"]
+[[step]]
+wait = 30
+[[step]]
+checkpoint = "p2-pause"
+golden = false
+[[step.assert]]
+kind = "pixels"
+region = { x = 36, y = 60, w = 6, h = 16 }
+color = [16, 24, 40]
+color_tol = 5
+min_count = 96
+[[step.assert]]
+kind = "pixels"
+region = { x = 282, y = 60, w = 6, h = 16 }
+color = [16, 24, 40]
+color_tol = 5
+min_count = 96
+[[step.assert]]
+kind = "pixels"
+region = { x = 44, y = 62, w = 236, h = 14 }
+color = [255, 192, 24]
+color_tol = 48
+min_count = 250
+# Only the owner can move the steady yellow focus stripe.
+[[step]]
+press = ["down"]
+[[step]]
+wait = 24
+[[step]]
+checkpoint = "p1-ignored"
+golden = false
+[[step.assert]]
+kind = "pixels"
+region = { x = 71, y = 89, w = 3, h = 14 }
+color = [255, 186, 24]
+color_tol = 10
+min_count = 40
+[[step]]
+port = 2
+press = ["down"]
+[[step]]
+wait = 24
+[[step]]
+checkpoint = "p2-restart"
+golden = false
+[[step.assert]]
+kind = "pixels"
+region = { x = 71, y = 105, w = 3, h = 14 }
+color = [255, 186, 24]
+color_tol = 10
+min_count = 40

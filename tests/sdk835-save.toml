@@ -1,0 +1,283 @@
+# The Players-page unlock chord while choosing OPTIONS sets both flags for this fixture.
+# It does not represent earned championship progression.
+name = "wipeout"
+title = "WipEout card save and cold load with unlocked classes"
+disc = "build/wipeout-psx.cue"
+pad = "dualshock"
+symbols = "build/wipeout-psx.map"
+card_observe = true
+max_ticks = 5400
+
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+[[step]]
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, value = 1 }
+[[step]]
+wait = 61
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 695
+[[step]]
+press = ["start"]
+hold = 4
+[[step]]
+wait = 37
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 26
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 46
+[[step]]
+checkpoint = "fresh-before-unlock"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 0
+size = 1
+value = 0
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 1
+size = 1
+value = 0
+[[step]]
+press = ["l1", "r1", "select", "cross"]
+hold = 4
+[[step]]
+wait = 116
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 136
+# SAVE DATA: NEW FILE, then the name (A, END, confirm), as card_menu.rs stages it.
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["left"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 100
+[[step]]
+checkpoint = "saved"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "card_writes"
+min_count = 1
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 0
+size = 1
+value = 1
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 1
+size = 1
+value = 1
+[[step]]
+card = { action = "snapshot" }
+[[step]]
+card = { action = "reboot" }
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+[[step]]
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, value = 1 }
+[[step]]
+wait = 61
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 800
+# Named saves are not loaded at boot: OPTIONS, LOAD DATA, first file, back to the players page.
+[[step]]
+press = ["start"]
+hold = 4
+[[step]]
+wait = 100
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 26
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 46
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 116
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 136
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 136
+[[step]]
+press = ["triangle"]
+hold = 4
+[[step]]
+wait = 136
+[[step]]
+checkpoint = "cold-loaded"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 0
+size = 1
+value = 1
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 1
+size = 1
+value = 1
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 116
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 60
+[[step]]
+checkpoint = "rapier-after-reboot"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 0
+size = 1
+value = 1
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 90
+[[step]]
+checkpoint = "race-type-after-reboot"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 28
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 90
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 90
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 90
+[[step]]
+checkpoint = "circuit-after-reboot"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 22
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 22
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 22
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 22
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 22
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 70
+[[step]]
+checkpoint = "firestar-after-reboot"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 1
+size = 1
+value = 1

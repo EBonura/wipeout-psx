@@ -1,0 +1,124 @@
+# Written by `psoxide-test bless`; edit only by blessing again (decision 4: a bar changes by editing
+# psoxide-test.toml with a reason, never by hand-editing these numbers).
+schema = 1
+blessed_commit = "06588516554a3278f961c18b0e0337c65c7386ab"
+sdk_pin = "270dabca7b91ca123a6f435ab8754e56ab3f4af2"
+
+[size.ship]
+text = 289876
+data = 76312
+bss = 1353776
+free = 97048
+
+[speed.race]
+offsets = [-12, 0, 12, 24, 36, 48]
+flips = [2610, 2610, 2610, 2610, 2610, 2610]
+work_per_frame = [525930, 525750, 525494, 525247, 524919, 524509]
+frame_work_p99 = [708514, 708515, 708516, 708517, 708517, 708517]
+vblanks = ["1:1930,2:679", "1:1942,2:667", "1:1954,2:655", "1:1966,2:643", "1:1978,2:631", "1:1990,2:619"]
+
+[[speed.race.layouts]]
+path = "pgo/wipeout-pollstep.layout"
+sha256 = "97e1af909d3f9e60f1fea7b01f22b518732ba4e317b3e5930651006450c4a3e0"
+
+[speed.race.layouts.searched]
+method = "conflict"
+passes = 4
+
+[speed.race.identity]
+tape = "pgo/normal-film.pxtape"
+tape_sha256 = "9be0d46884b55136faca330e8b9e5e4a0ac8db0037c4c102de09bb0d25f3ec4f"
+window = 'anchored at {"kind":"ram","op":"eq","size":1,"sym":"WO_BOOT_STAGE","value":1}; polls 839..3449 from the anchor'
+offsets = [-12, 0, 12, 24, 36, 48]
+launch_args = []
+gate_revision = "97cd078f9d2a33eb6aff274541bccc118f5b12e8"
+
+[journeys.gatelock-journey]
+ticks = 7298
+open_loop = 71
+clock_waits = 0
+
+[journeys.graphics-menus]
+ticks = 1425
+open_loop = 21
+clock_waits = 0
+
+[journeys.graphics-regression]
+ticks = 4158
+open_loop = 23
+clock_waits = 0
+
+[journeys.journey]
+ticks = 6038
+open_loop = 72
+clock_waits = 0
+
+[journeys.late-draw]
+ticks = 9049
+open_loop = 0
+clock_waits = 0
+
+[journeys.manual-save-only]
+ticks = 3001
+open_loop = 39
+clock_waits = 0
+
+[journeys.manual-save-reload]
+ticks = 4838
+open_loop = 80
+clock_waits = 0
+
+[journeys.menu-idle-attract]
+ticks = 5681
+open_loop = 7
+clock_waits = 0
+
+[journeys.player-braking]
+ticks = 3124
+open_loop = 26
+clock_waits = 0
+
+[journeys.race-stick]
+ticks = 3120
+open_loop = 28
+clock_waits = 0
+
+[journeys.repeat-title-attract]
+ticks = 4711
+open_loop = 7
+clock_waits = 0
+
+[journeys.sdk835-gameplay]
+ticks = 3740
+open_loop = 27
+clock_waits = 0
+
+[journeys.sdk835-save]
+ticks = 4318
+open_loop = 68
+clock_waits = 0
+
+[journeys.smoke-menu-input]
+ticks = 1410
+open_loop = 0
+clock_waits = 10
+
+[journeys.smoke-title-race]
+ticks = 3036
+open_loop = 0
+clock_waits = 30
+
+[journeys.split-start]
+ticks = 3068
+open_loop = 29
+clock_waits = 0
+
+[journeys.wall-save-reload]
+ticks = 5558
+open_loop = 132
+clock_waits = 0
+
+[host]
+
+[maps]
+ship = "d5d2715b4d1dde84641af0e71faea2a59bbfaa967058d14fb7e06b5132531a98"

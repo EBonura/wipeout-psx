@@ -1,0 +1,389 @@
+# Race frames on the gate build (game feature `gatelock`, built into build/gatelock with
+# `cargo wo build --features gatelock`). The race loops there present one frame per simulation
+# step on a fixed VBlank grid, so a frame is a function of RACE_STEPS alone. The route to the race
+# is the shipping journey's; only the race checkpoints keep their goldens here.
+# The Players-page unlock chord while choosing OPTIONS sets both flags for this fixture.
+# It does not represent earned championship progression.
+name = "wipeout-gatelock"
+title = "WipEout save, cold load and unlocked Firestar race"
+disc = "build/gatelock/wipeout-psx.cue"
+pad = "dualshock"
+symbols = "build/gatelock/wipeout-psx.map"
+card_observe = true
+max_ticks = 14400
+
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+[[step]]
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, value = 1 }
+[[step]]
+wait = 61
+[[step]]
+press = ["cross"]
+hold = 4
+# The title is up 23 ticks after tick 700 since the emulator models the CD Pause response measured on a console (emulator 33b58b6). The 56 keeps START at tick 779.
+[[step]]
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::TITLE_FRAMES", size = 4, value = 60 }
+timeout = 3000
+[[step]]
+wait = 2
+[[step]]
+checkpoint = "title"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+# START on a title frame boundary (the title's frames are 4 VBlanks long on the gate build, and the
+# strobe that follows takes 12 of them), then the menu waits of the shipping route.
+[[step]]
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::TITLE_FRAMES", size = 4, value = 61 }
+timeout = 3000
+[[step]]
+press = ["start"]
+hold = 4
+[[step]]
+wait = 60
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 26
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 46
+[[step]]
+checkpoint = "fresh-before-unlock"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 0
+size = 1
+value = 0
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 1
+size = 1
+value = 0
+[[step]]
+press = ["l1", "r1", "select", "cross"]
+hold = 4
+[[step]]
+wait = 116
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 136
+# SAVE DATA: NEW FILE, then the name (A, END, confirm), as card_menu.rs stages it.
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["left"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 100
+[[step]]
+checkpoint = "saved"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "card_writes"
+min_count = 1
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 0
+size = 1
+value = 1
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 1
+size = 1
+value = 1
+[[step]]
+card = { action = "snapshot" }
+[[step]]
+card = { action = "reboot" }
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+[[step]]
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, value = 1 }
+[[step]]
+wait = 61
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 800
+# Named saves are not loaded at boot: OPTIONS, LOAD DATA, first file, back to the players page.
+[[step]]
+press = ["start"]
+hold = 4
+[[step]]
+wait = 100
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 26
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 46
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 116
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 136
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 136
+[[step]]
+press = ["triangle"]
+hold = 4
+[[step]]
+wait = 136
+[[step]]
+checkpoint = "cold-loaded"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 0
+size = 1
+value = 1
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 1
+size = 1
+value = 1
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 116
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 60
+[[step]]
+checkpoint = "rapier-after-reboot"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 0
+size = 1
+value = 1
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 90
+[[step]]
+checkpoint = "race-type-after-reboot"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 28
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 90
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 90
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 90
+[[step]]
+checkpoint = "circuit-after-reboot"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 22
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 22
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 22
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 22
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 22
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 70
+[[step]]
+checkpoint = "firestar-after-reboot"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+offset = 1
+size = 1
+value = 1
+
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+label = "PRESS TO CONTINUE: the READY screen waits for X once the track has loaded"
+wait_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 1 }
+timeout = 3000
+[[step]]
+label = "X leaves the READY screen"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 0 }
+timeout = 300
+[[step]]
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::RACE_STEPS", size = 4, value = 248 }
+timeout = 3000
+[[step]]
+wait = 2
+[[step]]
+checkpoint = "firestar-race-start"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+[[step.assert]]
+kind = "not_flat"
+# Header layout is shared/wo-format/src/lib.rs. CIRCUITS maps Firestar
+# Rapier to chunk 14; its 467 sections identify Firestar and its 500
+# behind-speed literal distinguishes Rapier from Venom's 200.
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::loader::TRACK_BUF"
+offset = 0
+size = 4
+value = 827608919
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::loader::TRACK_BUF"
+offset = 6
+size = 2
+value = 467
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::loader::TRACK_BUF"
+offset = 102
+size = 2
+value = 500
+
+[[step]]
+press = ["r2"]
+hold_until = { kind = "ram", sym = "wipeout_psx::rate::gate::RACE_STEPS", size = 4, value = 648 }
+timeout = 3000
+[[step]]
+wait = 2
+[[step]]
+checkpoint = "firestar-race-cruise"
+golden = true
+tolerance = { channel = 0, fraction = 0.0 }
+[[step.assert]]
+kind = "not_flat"
+# Header layout is shared/wo-format/src/lib.rs. CIRCUITS maps Firestar
+# Rapier to chunk 14; its 467 sections identify Firestar and its 500
+# behind-speed literal distinguishes Rapier from Venom's 200.
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::loader::TRACK_BUF"
+offset = 0
+size = 4
+value = 827608919
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::loader::TRACK_BUF"
+offset = 6
+size = 2
+value = 467
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::loader::TRACK_BUF"
+offset = 102
+size = 2
+value = 500
+
+[[step.assert]]
+kind = "presenting"
+window = 120
+min_changes = 10
+[[step.assert]]
+kind = "frame_diff"
+from = "firestar-race-start"
+min_changed = 0.2
+

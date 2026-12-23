@@ -1,0 +1,171 @@
+# Korodera race steered with the left stick (analog, through the game's own pad reads): hold thrust,
+# stick hard left, then hard right. Moving scenery alone can satisfy both frame differences.
+# Require the outer letters of the amber WRONG WAY warning, outside the READY caption.
+name = "wipeout-race-stick"
+title = "WipEout race steered with the left stick"
+disc = "build/wipeout-psx.cue"
+symbols = "build/wipeout-psx.map"
+pad = "dualshock"
+max_ticks = 4400
+
+
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+[[step]]
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, value = 1 }
+[[step]]
+wait = 61
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 695
+[[step]]
+press = ["start"]
+hold = 4
+[[step]]
+wait = 96
+[[step]]
+press = ["l1", "r1", "select", "cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 56
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 16
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 76
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 16
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 16
+[[step]]
+press = ["down"]
+hold = 4
+[[step]]
+wait = 96
+[[step]]
+checkpoint = "korodera-selected"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["cross"]
+hold = 4
+[[step]]
+wait = 760
+[[step]]
+label = "PRESS TO CONTINUE: the READY screen waits for X once the track has loaded"
+wait_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 1 }
+timeout = 3000
+[[step]]
+label = "X leaves the READY screen"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 0 }
+timeout = 300
+[[step]]
+checkpoint = "race-start"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step]]
+press = ["r2"]
+hold = 300
+[[step]]
+lstick = [0, 128]
+press = ["r2"]
+hold = 240
+[[step]]
+checkpoint = "stick-left"
+golden = false
+[[step.assert]]
+kind = "not_flat"
+[[step.assert]]
+kind = "presenting"
+window = 120
+min_changes = 10
+[[step.assert]]
+kind = "frame_diff"
+from = "race-start"
+min_changed = 0.2
+[[step.assert]]
+kind = "pixels"
+region = { x = 60, y = 112, w = 40, h = 16 }
+color = [248, 196, 24]
+color_tol = 32
+min_count = 90
+[[step.assert]]
+kind = "pixels"
+region = { x = 220, y = 112, w = 40, h = 16 }
+color = [248, 196, 24]
+color_tol = 32
+min_count = 90
+[[step]]
+lstick = [255, 128]
+press = ["r2"]
+# A centred stick can leave the ship facing backwards for the rest of the
+# test. Countersteering must clear the warning before the next spin.
+hold_until = { kind = "pixels", region = { x = 60, y = 112, w = 40, h = 16 }, color = [248, 196, 24], color_tol = 32, max_count = 40 }
+timeout = 200
+[[step]]
+lstick = [255, 128]
+press = ["r2"]
+# On the US disc the warning clears after 117 ticks. Keep the original
+# 240-tick full-right timing window on that baseline.
+hold = 123
+[[step]]
+checkpoint = "stick-right"
+golden = false
+[[step.assert]]
+kind = "presenting"
+window = 120
+min_changes = 10
+[[step.assert]]
+kind = "frame_diff"
+from = "stick-left"
+min_changed = 0.2
+[[step.assert]]
+kind = "pixels"
+region = { x = 60, y = 112, w = 40, h = 16 }
+color = [248, 196, 24]
+color_tol = 32
+min_count = 90
+[[step.assert]]
+kind = "pixels"
+region = { x = 220, y = 112, w = 40, h = 16 }
+color = [248, 196, 24]
+color_tol = 32
+min_count = 90
+
+[[step.assert]]
+kind = "audio"
+window = 180
+min_peak = 100

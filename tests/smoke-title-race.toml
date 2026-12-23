@@ -1,0 +1,249 @@
+# Cross-emulator smoke (psoxide-test [cross]): the gate disc (the shipping code plus the race and title
+# step counters, game feature `gatelock`) boots to the title loop, Start leaves it, the Players-page unlock
+# chord changes the progress flags (input taken in a menu), the menu route starts a race, the race overlay
+# loads (WO_FRONTEND_RESIDENT goes 1 to 0) and the race steps. Every wait ends on game state; the menu presses
+# are paced on the game's own vblank counter (the menus export no screen state: the presses wait for a game
+# clock value, and a press that the menu missed shows as the next state never arriving).
+# Generated from the pgo normal route's press script (pgo/normal.pxtape was transcribed from it).
+name = "wipeout-smoke"
+title = "WipEout smoke: title, a menu, a load, a race, input taken"
+disc = "build/gatelock/wipeout-psx.cue"
+symbols = "build/gatelock/wipeout-psx.map"
+pad = "dualshock"
+
+[[step]]
+label = "psx-rt has started: on the scene core .bss holds the stored .boot and core bytes until _start clears it"
+wait_until = { kind = "ram", sym = "__psx_rt_started", op = "eq", value = 0x5F6E7572 }
+timeout = 3000
+
+[[step]]
+label = "the film starts (after the splash on a BIOS boot; the game clock counts from here)"
+wait_until = { kind = "ram", sym = "WO_BOOT_STAGE", size = 1, value = 1 }
+timeout = 1000
+
+[[step]]
+label = "the intro film plays (the game clock reaches 79)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 79 }
+timeout = 4000
+
+[[step]]
+label = "Cross skips the intro film"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 83 }
+timeout = 300
+
+[[step]]
+label = "the title loop runs"
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::TITLE_FRAMES", size = 4, op = "ge", value = 60 }
+timeout = 3000
+
+[[step]]
+checkpoint = "title"
+golden = false
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::rate::gate::TITLE_FRAMES"
+size = 4
+op = "ge"
+value = 60
+[[step.assert]]
+kind = "ram"
+sym = "WO_FRONTEND_RESIDENT"
+size = 1
+op = "eq"
+value = 1
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::progress::PROGRESS"
+size = 1
+op = "eq"
+value = 0
+
+[[step]]
+label = "Start leaves the title (when the game clock reaches 1099)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1099 }
+timeout = 4000
+
+[[step]]
+label = "Start leaves the title"
+press = ["start"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1103 }
+timeout = 300
+
+[[step]]
+label = "the unlock chord (when the game clock reaches 1189)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1189 }
+timeout = 4000
+
+[[step]]
+label = "the unlock chord"
+press = ["l1", "r1", "select", "cross"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1203 }
+timeout = 300
+
+[[step]]
+label = "menu confirm (when the game clock reaches 1279)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1279 }
+timeout = 4000
+
+[[step]]
+label = "menu confirm"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1283 }
+timeout = 300
+
+[[step]]
+label = "menu down (when the game clock reaches 1339)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1339 }
+timeout = 4000
+
+[[step]]
+label = "menu down"
+press = ["down"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1343 }
+timeout = 300
+
+[[step]]
+label = "menu confirm (when the game clock reaches 1359)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1359 }
+timeout = 4000
+
+[[step]]
+label = "menu confirm"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1363 }
+timeout = 300
+
+[[step]]
+label = "menu confirm (when the game clock reaches 1439)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1439 }
+timeout = 4000
+
+[[step]]
+label = "menu confirm"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1443 }
+timeout = 300
+
+[[step]]
+label = "menu confirm (when the game clock reaches 1519)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1519 }
+timeout = 4000
+
+[[step]]
+label = "menu confirm"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1523 }
+timeout = 300
+
+[[step]]
+label = "menu down (when the game clock reaches 1599)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1599 }
+timeout = 4000
+
+[[step]]
+label = "menu down"
+press = ["down"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1603 }
+timeout = 300
+
+[[step]]
+label = "menu down (when the game clock reaches 1619)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1619 }
+timeout = 4000
+
+[[step]]
+label = "menu down"
+press = ["down"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1623 }
+timeout = 300
+
+[[step]]
+label = "menu down (when the game clock reaches 1639)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1639 }
+timeout = 4000
+
+[[step]]
+label = "menu down"
+press = ["down"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1643 }
+timeout = 300
+
+[[step]]
+label = "menu down (when the game clock reaches 1659)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1659 }
+timeout = 4000
+
+[[step]]
+label = "menu down"
+press = ["down"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1663 }
+timeout = 300
+
+[[step]]
+label = "menu down (when the game clock reaches 1679)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1679 }
+timeout = 4000
+
+[[step]]
+label = "menu down"
+press = ["down"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1683 }
+timeout = 300
+
+[[step]]
+label = "menu down (when the game clock reaches 1699)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1699 }
+timeout = 4000
+
+[[step]]
+label = "menu down"
+press = ["down"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1703 }
+timeout = 300
+
+[[step]]
+label = "start the race (when the game clock reaches 1739)"
+wait_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1739 }
+timeout = 4000
+
+[[step]]
+label = "start the race"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "__psx_rt_vblank_count", size = 4, op = "ge", value = 1743 }
+timeout = 300
+
+[[step]]
+label = "the race loads (the menu overlay leaves RAM)"
+wait_until = { kind = "ram", sym = "WO_FRONTEND_RESIDENT", size = 1, op = "eq", value = 0 }
+timeout = 2000
+[[step]]
+label = "PRESS TO CONTINUE: the READY screen waits for X once the track has loaded"
+wait_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 1 }
+timeout = 3000
+[[step]]
+label = "X leaves the READY screen"
+press = ["cross"]
+hold_until = { kind = "ram", sym = "WO_NOTICE", size = 1, op = "eq", value = 0 }
+timeout = 300
+
+[[step]]
+label = "the race runs"
+wait_until = { kind = "ram", sym = "wipeout_psx::rate::gate::RACE_STEPS", size = 4, op = "ge", value = 200 }
+timeout = 2000
+
+[[step]]
+checkpoint = "race"
+golden = false
+[[step.assert]]
+kind = "ram"
+sym = "WO_FRONTEND_RESIDENT"
+size = 1
+op = "eq"
+value = 0
+[[step.assert]]
+kind = "ram"
+sym = "wipeout_psx::rate::gate::RACE_STEPS"
+size = 4
+op = "ge"
+value = 200

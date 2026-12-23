@@ -1,0 +1,66 @@
+[package]
+name = "wipeout-psx"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "wipeout-psx"
+path = "src/main.rs"
+
+[features]
+default = []
+# Comparison only. Shipping builders reject PAL; default remains NTSC.
+pal = []
+benchmark-far-125 = []
+benchmark-bound-checks = ["emulator-telemetry"]
+benchmark-projection-checks = ["emulator-telemetry"]
+emulator-telemetry = ["psx-telemetry/emit"]
+# Nonshipping final-race boundary for focused original-ending inspection.
+ending-fixture = ["emulator-telemetry"]
+# The player ship's state mirrored to a static every step, for headless
+# traces against the original game (fidelity checks); never shipped.
+sim-trace = []
+# Gate builds only (never shipped): the race, ending and profiling loops present exactly one
+# frame per simulation step, on a fixed VBlank grid, at interpolation phase zero, and count
+# the steps in RACE_STEPS. Which frame is on screen then no longer depends on how fast the
+# build renders (game/src/rate.rs, module gate).
+gatelock = []
+# Late-draw gate builds only (never shipped; with gatelock): each step's second half stays
+# pending into its frame and every second frame draws at phase one half, as a console frame
+# that starts a VBlank late does (game/src/rate.rs, late_phase).
+latedraw = []
+# Speed builds only (never shipped): the race clock counts race frames instead of VBlanks
+# (game/src/rate.rs, race_time) and the boot seed is fixed, so a poll-bound tape replays the
+# same race on every binary while frames still present as fast as they are drawn.
+pollstep = []
+
+[dependencies]
+# The hazard patcher's 256 trampoline words (every delay-slot filler search is on, see
+# host/wo-tools/src/build.rs) are PSX_HAZARD_TRAMPOLINE_WORDS in .cargo/config.toml.
+psx-rt = { path = "../.psoxide/sdk/crates/psx-rt" }
+psx-gpu = { path = "../.psoxide/sdk/crates/psx-gpu" }
+psx-gte = { path = "../.psoxide/sdk/crates/psx-gte" }
+psx-math = { path = "../.psoxide/sdk/crates/psx-math" }
+psx-fx = { path = "../.psoxide/sdk/crates/psx-fx" }
+psx-display = { path = "../.psoxide/sdk/crates/psx-display" }
+psx-pad = { path = "../.psoxide/sdk/crates/psx-pad" }
+psx-vram = { path = "../.psoxide/sdk/crates/psx-vram" }
+psx-font = { path = "../.psoxide/sdk/crates/psx-font" }
+psx-loading = { path = "../.psoxide/sdk/crates/psx-loading" }
+psx-tick = { path = "../.psoxide/sdk/crates/psx-tick" }
+# `core-cd`: the XA player's drive commands go through the resident scene core's CD slot
+# (psx_scene_abi::slot::CD), so the program does not link psx-io's own command layer for music.
+psx-io = { path = "../.psoxide/sdk/crates/psx-io", features = ["core-cd"] }
+psx-pack = { path = "../.psoxide/sdk/crates/psx-pack" }
+psx-spu = { path = "../.psoxide/sdk/crates/psx-spu" }
+psx-fmv = { path = "../.psoxide/sdk/crates/psx-fmv" }
+# The resident scene core: its stored image, `__core_boot` and the calls (every read goes through it).
+psx-core = { path = "../.psoxide/sdk/crates/psx-core", features = ["link"] }
+# The disc's splash, in boot-only memory (psoxide-boot.ld), when WipEout is BIOS-booted as the disc's
+# first program (never when a core switch enters it).
+psx-splash = { path = "../.psoxide/sdk/crates/psx-splash" }
+psx-sfx = { path = "../.psoxide/sdk/crates/psx-sfx" }
+psx-mc = { path = "../.psoxide/sdk/crates/psx-mc" }
+psx-hw = { path = "../.psoxide/crates/psx-hw" }
+wo-format = { path = "../shared/wo-format" }
+psx-telemetry = { path = "../.psoxide/sdk/crates/psx-telemetry" }

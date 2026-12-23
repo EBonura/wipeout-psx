@@ -1,0 +1,299 @@
+{
+  "date": "2026-09-30",
+  "scope": "Gameplay reference, with provisional handling/AI/combat and synthesized audio; emulator only",
+  "track11_capture": "captures/gameplay-11-reference-final",
+  "race_only": {
+    "complete_frames": 12682,
+    "warmup_frames": 30,
+    "measured_frames": 12652,
+    "guest_frame_range": [
+      30,
+      12681
+    ],
+    "mean_frame_cycles": 580130.5218937717,
+    "mean_frame_rate": 58.3813447522793,
+    "mean_stage_cycles": {
+      "update": 32989.56979133734,
+      "render": 374880.94135314575,
+      "present": 171436.835441037,
+      "ot_submit": 137.07603540942142,
+      "frame_clear": 5374.800822004426,
+      "camera": 4858.396617135631,
+      "sky": 18980.287859626937,
+      "room": 146234.59366108125,
+      "model_instances": 186472.1363420803
+    },
+    "mean_cpu_work_cycles": 408007.5871798925,
+    "arena_overflow_frames": 0,
+    "missed_vblank_slots": 197,
+    "worst_cpu_work_cycles": 705886,
+    "worst_frame_cycles": 1142481,
+    "mean_track_quads": 234.89029402466014,
+    "mean_scene_primitives": 741.8778058804932,
+    "note": "Player racing frames only; finish tick 6342 verified by the shared host core and final HUD. Results start at guest frame 12682.",
+    "top_cpu_frames": [
+      {
+        "guest_frame": 4012,
+        "section": 441,
+        "cycles": 705886,
+        "update": 81218,
+        "room": 232495,
+        "models_and_effects": 349584
+      },
+      {
+        "guest_frame": 4006,
+        "section": 440,
+        "cycles": 701088,
+        "update": 81686,
+        "room": 235073,
+        "models_and_effects": 341810
+      },
+      {
+        "guest_frame": 4014,
+        "section": 441,
+        "cycles": 699122,
+        "update": 81581,
+        "room": 223842,
+        "models_and_effects": 351083
+      },
+      {
+        "guest_frame": 4016,
+        "section": 442,
+        "cycles": 697298,
+        "update": 81812,
+        "room": 225774,
+        "models_and_effects": 347113
+      },
+      {
+        "guest_frame": 4004,
+        "section": 440,
+        "cycles": 696631,
+        "update": 81544,
+        "room": 227902,
+        "models_and_effects": 344670
+      }
+    ]
+  },
+  "full_race_and_results": {
+    "complete_frames": 17999,
+    "warmup_frames": 30,
+    "measured_frames": 17969,
+    "guest_frame_range": [
+      30,
+      17998
+    ],
+    "mean_frame_cycles": 577498.6461684011,
+    "mean_frame_rate": 58.64741021422881,
+    "mean_stage_cycles": {
+      "update": 28474.823306806167,
+      "render": 396977.49407312594,
+      "present": 151223.03617340975,
+      "ot_submit": 137.08620401803105,
+      "frame_clear": 5375.26211809227,
+      "camera": 4854.271523178808,
+      "sky": 18987.6968668262,
+      "room": 132019.90177527964,
+      "model_instances": 217907.3167121153
+    },
+    "mean_cpu_work_cycles": 425589.40358395013,
+    "arena_overflow_frames": 0,
+    "missed_vblank_slots": 197,
+    "worst_cpu_work_cycles": 705886,
+    "worst_frame_cycles": 1142481,
+    "mean_track_quads": 221.3114252323446,
+    "mean_scene_primitives": 839.0168623740888,
+    "gpu_busy_fraction": 0.6655290664881767
+  },
+  "exe_sha256": "57d5e88286a5de164928ece977cfff8f314aaa954b514589d847b96fe9cc8a54",
+  "frontend_sha256": "dc04257de84b5520d99af0d6c15cdfe38444e4d985d47c1e3b924a73b5feebcf",
+  "sdk": {
+    "repository": "https://github.com/EBonura/PSoXide.git",
+    "revision": "3918b8c8440b136c369d7cc07ff8bf4fe4f51867",
+    "toolchain": "nightly-2026-03-25",
+    "license": "GPL-2.0-or-later"
+  },
+  "source_sha256_at_capture": {
+    "game/src/order.rs": "267c2d96a183ac9c31a0903cf91133684cf52cb74ce0b8b5a56a4fbad26b57fb",
+    "game/src/render.rs": "3dbdb3b575f71821a02788d48cbb696f9f5de0e0c60dcc0306fed5439f796c12",
+    "game/src/main.rs": "7e7d6c91f3c2191f7b8a07da926eeabdff85c9449b94399b4599cb1483ef41ab",
+    "game/src/geometry.rs": "782dbfcbb8c61cdb7fcbfa67f84130ba67c9d917c89c95c97522c75de032d046",
+    "game/src/hud.rs": "14f1432372521562353b1bc185445a7686f47c77230a91768c7b5c9eafb1213d",
+    "game/src/gameplay.rs": "0de3b5c683524b1f86963fbc179c9ba22c904b13be551764543259e93fd565f5",
+    "game/src/camera.rs": "a69022bce0c755a59372d5251bde265d5e7ef7171d189ab3ce73090abfc1a87c",
+    "shared/wo-race/src/lib.rs": "2b88bab820880475414f112c4b6a3ffa4cc70283fa7e812931636993deb9f9f3",
+    "shared/wo-format/src/lib.rs": "2627ebf3af145a74ac966ea03a6ab3071d9819c66e749fac51719df5a1ac4e04",
+    "host/wo-cook/src/tim.rs": "73690e5e7daa12ff4cb85ef4ced8d14c885556b1d67075a105800ad4a6dc10ad",
+    "host/wo-cook/src/track.rs": "ed07b4a4ddb4081a4011c0788d087727eff1b77074b18ed425ebb44efa029c46",
+    "host/wo-cook/src/chunks.rs": "2b6b3aa8bead5ac8bd7473e610f6e7b76c2eda7a928ef2e5d28586dee82ffdd0",
+    "host/wo-cook/src/main.rs": "ff6a3722d7b35e99ff790472b21bc68241529264ec18a8d85e88d4dab87c6871",
+    "host/wo-cook/src/iso.rs": "973e0e53680ca5e01944296c398089c156969cb72d5e92392b4716a6e8122d20",
+    "host/wo-cook/src/objects.rs": "d8a8bc0bf2f7ff198e8fa5f34680efd75d0619cac80b351ab8cd9395b4eb6bc2",
+    "host/wo-cook/src/vram.rs": "aa9ff3ab7890d701b4278efff06b3475caa0655a1b06a97384295589483bd2ae",
+    "host/wo-cook/src/gameplay.rs": "86108b98042a049379a1b84c0844f613c7b47d7299fa6efda961d3c7a1d0c85f",
+    "host/wo-cook/src/lzss.rs": "1cf47bd29e1ab1aaba39dc1d0028698ba838aa0ee0e7961c2cd93662a992dac6",
+    "Cargo.toml": "e20985c17278a6476a0474f24623d674bcdfdc35978d8b7b07e6d697d2b24a0b",
+    "Cargo.lock": "e77d131db2061fcb54f9da9e9f9efafe494b0608ae46a9a0e786b1e033f7c2a8",
+    "game/Cargo.toml": "fb104cb55104fc9f835be01e83726e02324ae815c8e7eb78728f99f3c205f0a4",
+    "shared/wo-race/Cargo.toml": "e8fc90e46afc60924f5b514d5a9c92deec78d6e18ee9cb1e8bce8229921ad844",
+    "host/wo-cook/Cargo.toml": "21bcf1286aa1648e9d31c6f3bbd375e0458125e17c893f2e2755559597c9d8d7",
+    "host/wo-cook/Cargo.lock": "bdd74486737da9473e379b6395e3253286cb3ebc27dff52e6977b1b6e8f8f3f9",
+    "tools/build.py": "33b5fc53c66c5358cca394639f7a13175f5617d7df00b0a406dc795dad7cd533",
+    "tools/profile.py": "16a1f207c523fffc18c4b9d3a986a18d53560c8b769ae17e64090aadd3a57d20",
+    "sdk.lock.json": "eb2346984663283f1f241396a140ead7f661697e9fd4d59513d1f040608b8009"
+  },
+  "cooked_sha256_at_capture": {
+    "ships.wot": "70d018086402f04d96bf65fc9eb15db79371dfcf474c6cd2b62b64a6c7b66d85",
+    "track-runtime.wot": "8c12bfa65983909353afd702824a4b06ee2b94abd9a5e3c463d6d2705df30413",
+    "track.wot": "094dc3d892f4dfaafdd79d7637c3f64682abe06f1520b44af9316a86edaa5adc",
+    "road.won": "fc09813b005dad9a8baba7973d5e3d781de076e119433e158ab68f4d0a4d1009"
+  },
+  "normal_map_builds": [
+    {
+      "track": "01",
+      "image_end": "0x8016fe24",
+      "stack_margin": 557532,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "02",
+      "image_end": "0x801afe24",
+      "stack_margin": 295388,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "03",
+      "image_end": "0x801af624",
+      "stack_margin": 297436,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "04",
+      "image_end": "0x8016b624",
+      "stack_margin": 575964,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "05",
+      "image_end": "0x80170e24",
+      "stack_margin": 553436,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "06",
+      "image_end": "0x80172e24",
+      "stack_margin": 545244,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "07",
+      "image_end": "0x80194624",
+      "stack_margin": 408028,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "08",
+      "image_end": "0x801b9624",
+      "stack_margin": 256476,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "09",
+      "image_end": "0x801b8624",
+      "stack_margin": 260572,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "10",
+      "image_end": "0x801ee624",
+      "stack_margin": 39388,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "11",
+      "image_end": "0x801bb624",
+      "stack_margin": 248284,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "12",
+      "image_end": "0x80197e24",
+      "stack_margin": 393692,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "13",
+      "image_end": "0x801bc624",
+      "stack_margin": 244188,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    },
+    {
+      "track": "14",
+      "image_end": "0x801ee624",
+      "stack_margin": 39388,
+      "races": 16,
+      "load_delay_proof": true,
+      "scratchpad_call_trees": 4
+    }
+  ],
+  "host_player_races": 224,
+  "rival_finishes_checked": true,
+  "host_tests": {
+    "total": 51,
+    "race": 14,
+    "cooker": 5,
+    "python": 28,
+    "geometry": 2,
+    "ordering": 2
+  },
+  "controller_captures": [
+    "captures/gameplay-02-reference-controls",
+    "captures/gameplay-02-time-trial-final"
+  ],
+  "renderer_compatibility": {
+    "capture": "captures/renderer-compat-gameplay",
+    "track": 11,
+    "section": 276,
+    "baseline_capture": "captures/s6-11-276-backcount",
+    "pixel_sha256": "a540c996a1d1f688ac54583d8f043172a86aac23eb348a9443add8dc39d0c2a8",
+    "pixels_equal": true,
+    "missed_vblank_slots": 0
+  },
+  "limits": [
+    "Not all-map gameplay cadence evidence",
+    "Telemetry advances one simulation tick per two render frames",
+    "No console validation",
+    "Original audio and game tuning are unfinished"
+  ],
+  "post_capture_pointer_compatibility": {
+    "normal_executable_byte_identical": true,
+    "telemetry_executable_byte_identical": true,
+    "renderer_source_sha256": "2432d730229688c1882f45e405dfd39cecc2aa5ad38111137d5bb3f683d7c715",
+    "note": "Preserved a concurrent mutable-pointer signature change and cast read-only dynamic templates at the call site. Both hazard-patched executables match the validated images byte-for-byte."
+  }
+}

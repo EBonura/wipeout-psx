@@ -1,0 +1,11 @@
+# `cargo wo <command>` from the repository root runs the host tools
+# (host/wo-tools): `cargo wo build`, `cargo wo profile --out ...`,
+# `cargo wo --help` for the list.
+[alias]
+wo = "run --release --manifest-path host/wo-tools/Cargo.toml --"
+
+# The architecture gate's exceptions for this program (sdk/docs/GATE.md).
+[env]
+PSX_GATE_FILE = { value = "psx-gate.toml", relative = true }
+# Words in the hazard patcher's trampoline table (the SDK's default is 96).
+PSX_HAZARD_TRAMPOLINE_WORDS = "256"

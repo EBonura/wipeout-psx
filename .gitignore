@@ -1,0 +1,16 @@
+# Everything derived from the user's disc, and local tooling state.
+/data/
+/local/
+/build/
+/dist/
+/captures/
+/.psoxide/
+/.wopsx/
+/target/
+**/target/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local replacement images (see docs/TEXTURES.md); never committed.
+/texture-pack/

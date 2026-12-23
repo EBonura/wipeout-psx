@@ -1,0 +1,8 @@
+[build]
+target = "mipsel-sony-psx"
+# Relative to game/; `cargo wo build` sets CARGO_TARGET_DIR.
+target-dir = "target"
+
+[unstable]
+build-std = ["core"]
+build-std-features = ["compiler-builtins-mem"]

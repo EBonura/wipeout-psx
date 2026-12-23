@@ -1,0 +1,22 @@
+[package]
+name = "journey-drive"
+version = "0.1.0"
+edition = "2021"
+description = "Headless closed-loop driver: boots the WipEout disc on emulator-core, presses ordinary pad buttons, and drives races from guest RAM"
+
+[workspace]
+
+# emulator-core, psoxide-settings and psoxide-jit come from a PSoXide-emulator checkout
+# next to this repository (at the revision the retained frontend was built from) and the
+# SDK it pins; see README.md.
+[dependencies]
+wo-format = { path = "../../shared/wo-format" }
+emulator-core = { path = "../../../PSoXide-emulator/emu/crates/emulator-core" }
+psoxide-settings = { path = "../../../PSoXide-emulator/emu/crates/psoxide-settings" }
+psoxide-jit = { path = "../../../PSoXide-emulator/emu/crates/psoxide-jit" }
+
+[profile.release]
+opt-level = 3
+
+[features]
+mmio = ["emulator-core/trace-mmio"]

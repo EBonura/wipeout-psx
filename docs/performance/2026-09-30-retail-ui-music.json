@@ -1,0 +1,137 @@
+{
+  "date": "2026-09-30",
+  "checkpoint": "Retail HUD art, original CD-DA and automatic playable library publication",
+  "normal_track": 2,
+  "exe_sha256": "23980115a451b187284fcf7353354044b220e9e5f9735c0446e1c8fe34e7aaae",
+  "source_sha256": {
+    "game/src/gameplay.rs": "5b31085fd7e1da56459180692cec56a0c75c2c1a86a34fda64e206893f06dd53",
+    "game/src/retail_ui.rs": "7227c531551844e5ea8d9a5660dfecdb5e4ab1b8231fb36c1f6b6cca2bf7a5e5",
+    "game/src/render.rs": "2d0d723b656929f5f64c7e38b49ee2a6dfa8651e736091047cb9801b181183e8",
+    "game/src/main.rs": "a7e804e3a720f8a6ef54055c7fa630cc621b729857fff8394592b5c346769fe5",
+    "host/wo-cook/src/ui.rs": "e271e7f093da822f9ff75b1e75c0fb413f46020cb273ac7b096ca24705e5609b",
+    "host/wo-cook/src/main.rs": "e16a41528bb380739d757424fb695825d61cfff80c2478e70f4d318cef60d3ca",
+    "shared/wo-format/src/ui.rs": "15e7b44ccb547ff656b6384a2e0f03434fe823b9635466fe5e9c7cfed38f6c67",
+    "tools/build.py": "55083da7bf769e473b4e32312d559353962c967eaca8a3b1d3187de2ecd93d44"
+  },
+  "interface": {
+    "glyphs": 114,
+    "icons": 9,
+    "ui_maps_checked": 14,
+    "sdk_font_page_collision": false,
+    "retail_observation": "local/retail-reference/interactive",
+    "normal_capture": "local/retail-reference/final-display.png",
+    "pixel_parity_claim": false
+  },
+  "music": {
+    "tracks": 11,
+    "library_files_match_source": true,
+    "pregap_sectors": 150,
+    "capture": "local/retail-reference/final-music.wav",
+    "commands": "local/retail-reference/final-music-cd.csv",
+    "observed_play_commands": [
+      "02",
+      "03"
+    ],
+    "audio": {
+      "duration_seconds": 21.33437641723356,
+      "minimum": -6724,
+      "maximum": 6536,
+      "clipped_samples": 0
+    },
+    "continuing_track_skip_fixture": "local/retail-reference/auto-next-final-cd.csv",
+    "continuing_track_skip_commands": [
+      "02",
+      "04"
+    ],
+    "full_disc_loop_validated": false,
+    "source_window_correlation": 0.9999933746406184
+  },
+  "build_matrix": [
+    {
+      "track": 1,
+      "static_end": "0x8016de24",
+      "additional_static_margin": 565724
+    },
+    {
+      "track": 2,
+      "static_end": "0x801ae624",
+      "additional_static_margin": 301532
+    },
+    {
+      "track": 3,
+      "static_end": "0x801ad624",
+      "additional_static_margin": 305628
+    },
+    {
+      "track": 4,
+      "static_end": "0x80169624",
+      "additional_static_margin": 584156
+    },
+    {
+      "track": 5,
+      "static_end": "0x8016f624",
+      "additional_static_margin": 559580
+    },
+    {
+      "track": 6,
+      "static_end": "0x80171624",
+      "additional_static_margin": 551388
+    },
+    {
+      "track": 7,
+      "static_end": "0x80199624",
+      "additional_static_margin": 387548
+    },
+    {
+      "track": 8,
+      "static_end": "0x801b7e24",
+      "additional_static_margin": 262620
+    },
+    {
+      "track": 9,
+      "static_end": "0x801b6624",
+      "additional_static_margin": 268764
+    },
+    {
+      "track": 10,
+      "static_end": "0x801ec624",
+      "additional_static_margin": 47580
+    },
+    {
+      "track": 11,
+      "static_end": "0x801b9e24",
+      "additional_static_margin": 254428
+    },
+    {
+      "track": 12,
+      "static_end": "0x8019ce24",
+      "additional_static_margin": 373212
+    },
+    {
+      "track": 13,
+      "static_end": "0x801ba624",
+      "additional_static_margin": 252380
+    },
+    {
+      "track": 14,
+      "static_end": "0x801ec624",
+      "additional_static_margin": 47580
+    }
+  ],
+  "tests": {
+    "python": 31,
+    "cooker": 5
+  },
+  "load_delay_hazards": 0,
+  "scratchpad_guards": "all four call trees pass on all fourteen normal HUD/music maps",
+  "console_validated": false,
+  "gameplay_cadence_remeasured": false,
+  "unfinished": [
+    "retail frontend flow and art",
+    "original VAB SFX and voices",
+    "championship/unlocks/records",
+    "runtime track selection",
+    "retail handling/AI/combat calibration",
+    "stable combined-gameplay 60 Hz"
+  ]
+}
